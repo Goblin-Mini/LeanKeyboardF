@@ -31,6 +31,7 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
     public static final int CLICK_MOVEMENT_BLOCK_DURATION_MS = 500;
     private static final int KEYCODE_INSERT_HTTPS = -101;
     private static final int KEYCODE_INSERT_DOT_COM = -102;
+    private static final int KEYCODE_INSERT_HTTP = -103;
     private static final boolean DEBUG = false;
     private static final int KEY_CHANGE_HISTORY_SIZE = 10;
     private static final long KEY_CHANGE_REVERT_TIME_MS = 100L;
@@ -345,6 +346,10 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                 return;
             case KEYCODE_INSERT_HTTPS:
                 mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, "https://");
+                mContainer.onTextEntry();
+                return;
+            case KEYCODE_INSERT_HTTP:
+                mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, "http://");
                 mContainer.onTextEntry();
                 return;
             case KEYCODE_INSERT_DOT_COM:
