@@ -35,10 +35,10 @@ public class ResKeyboardInfo implements KeyboardInfo {
             info.setLangCode(langCode);
             info.setIsAzerty(isAzerty);
             info.setIsAbc(isAbc);
-            // On the first run after this update, enable English and Russian by default.
+            // On the first run, enable the standard English, Russian and Ukrainian layouts by default.
             // Existing explicitly enabled layouts are preserved.
             if (initializeDefaults && (("en_us".equals(langCode) && !isAzerty && !isAbc)
-                    || ("ru".equals(langCode) && !isAzerty && !isAbc))) {
+                    || ("ru".equals(langCode) && !isAzerty && !isAbc)\n                    || ("uk".equals(langCode) && !isAzerty && !isAbc))) {
                 info.setEnabled(true);
             } else {
                 syncWithPrefs(ctx, info);
