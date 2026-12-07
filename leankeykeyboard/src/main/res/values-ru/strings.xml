@@ -71,7 +71,7 @@
     <string name="clear_clipboard_buffer">Очистить</string>
     <string name="clear_clipboard_buffer_message">Буфер обмена очищен</string>
     <string name="about_original">GitHub LeanKeyboard</string>
-    <string name="about_this_program">GitHub LeanKeyboardF</string>
+    <string name="about_this_program">GitHub LumaKey</string>
     <string name="about_check_update">Проверить обновление</string>
     <string name="update_checking_toast">Проверка обновлений…</string>
     <string name="update_latest_toast">У вас уже последняя версия</string>
