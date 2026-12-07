@@ -347,6 +347,10 @@ public class LeanbackKeyboardView extends FrameLayout {
         return mKeys != null && mKeys.length != 0 && index >= 0 && index < mKeys.length ? mKeys[index].key : null;
     }
 
+    public int getKeyCount() {
+        return mKeys == null ? 0 : mKeys.length;
+    }
+
     public Keyboard getKeyboard() {
         return mKeyboard;
     }
