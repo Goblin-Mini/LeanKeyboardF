@@ -255,6 +255,11 @@ public class ThemeManager {
 
     // Returns 0 when no custom accent is selected.
     private int getCustomAccentColor() {
+        String theme = mPrefs.getCurrentTheme();
+        if (LeanKeyPreferences.THEME_DARK2.equals(theme)
+                || LeanKeyPreferences.THEME_DYNAMIC.equals(theme)) {
+            return 0;
+        }
         String value = mPrefs.getCustomAccentColor();
         if (value == null || value.trim().isEmpty()) {
             return 0;
