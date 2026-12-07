@@ -92,7 +92,7 @@
     <string name="size_normal">Звичайний</string>
     <string name="size_large">Великий</string>
     <string name="size_xlarge">Дуже великий</string>
-    <string name="hide_activate_keyboard">Приховати активацію клавіатури</string>
+    <string name="hide_activate_keyboard">Приховати пункт «Активувати клавіатуру»</string>
     <string name="hide_activate_keyboard_desc">Приховує пункт \"Активувати клавіатуру\" в головному меню</string>
     <string name="current_size">Поточний розмір: %1$s</string>
     <string name="keyboard_size_hint">Новий розмір застосується, коли клавіатура відкриється наступного разу</string>
