@@ -121,4 +121,6 @@
     <string name="reset_floating_position">Reset keyboard position</string>
     <string name="floating_position_reset">Keyboard position reset</string>
     <string name="floating_keyboard_applies_hint">Applied the next time the keyboard opens</string>
+    <string name="accent_color_limit_title">Accent limitation</string>
+    <string name="accent_color_limit_desc">Custom accent colors are not used with Mint Dark or Dynamic Color themes.</string>
 </resources>
