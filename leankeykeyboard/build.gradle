@@ -97,13 +97,10 @@ android {
     def densityQualifiers = ["hdpi", "mdpi", "xhdpi", "xxhdpi", "xxxhdpi", "tvdpi", "ldpi", "nodpi", "anydpi"]
     def excludedLocales = ["ar-rXB"]
 
-    def detectedLocales = file("src/main/res/values-ru").isDirectory() ? ["ru"] : []
+    def detectedLocales = ["ru", "uk"].findAll { code -> file("src/main/res/values-${code}").isDirectory() }
 
     def localeLabels = [
-            "uk": "UA", "ru": "RU", "de": "DE", "fr": "FR", "it": "IT",
-            "es": "ES", "nl": "NL", "ro": "RO", "bg": "BG", "el": "EL",
-            "tr": "TR", "sv": "SV", "sl": "SL", "th": "TH", "fa": "FA",
-            "ar": "AR", "is-rIS": "IS", "ja": "JA"
+            "uk": "UK", "ru": "RU"
     ]
 
     detectedLocales.each { code ->
