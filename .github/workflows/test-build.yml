@@ -1,5 +1,6 @@
 name: Test Build
 
+# CI trigger refresh: verify URL-key branch after Actions permissions were checked.
 # Runs automatically on every commit pushed to any branch,
 # and on every pull request. Can also be started manually.
 on:
@@ -69,11 +70,11 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      # Upload the EN debug APK for installation and verification.
       - name: Upload test APK
         uses: actions/upload-artifact@v7
         with:
           name: LeanKeyboardF-EN-test-${{ github.run_number }}-${{ github.sha }}
-          # Matches only the EN build (not EN+AR)
           path: "**/build/outputs/apk/**/LeanKeyboardF_EN_v*_d.apk"
           retention-days: 14
           if-no-files-found: error
