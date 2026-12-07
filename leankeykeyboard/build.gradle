@@ -73,8 +73,9 @@ android {
         playstore {
             dimension = "distribution"   // присвоєння
             applicationId "com.lumakey.keyboard"
-            // Play policy forbids an app distributed through Play from
-            // downloading and prompting install of an APK from outside
+        }
+        origin {
+            dimension = "distribution"
             applicationId "com.lumakey.keyboard"
         }
 
