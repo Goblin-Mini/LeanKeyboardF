@@ -160,6 +160,8 @@ public class ThemeManager {
 
         if (rootLayout != null) {
             int backgroundColor = ContextCompat.getColor(mContext, keyboardBackground);
+            int accentColor = getCustomAccentColor();
+            int activeColor = accentColor != 0 ? accentColor : ContextCompat.getColor(mContext, enterFontColor);
             Drawable background = rootLayout.getBackground();
 
             if (background instanceof GradientDrawable) {
@@ -186,7 +188,7 @@ public class ThemeManager {
         Button enterButton = mRootView.findViewById(R.id.enter);
 
         if (enterButton != null) {
-            enterButton.setTextColor(ContextCompat.getColor(mContext, enterFontColor));
+            enterButton.setTextColor(activeColor);
         }
 
         LeanbackKeyboardView keyboardView = mRootView.findViewById(R.id.main_keyboard);
@@ -213,7 +215,7 @@ public class ThemeManager {
                     // same job on every version.
                     actionButton.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
                 } else {
-                    int activeTint = ContextCompat.getColor(mContext, enterFontColor);
+                    int activeTint = activeColor;
                     ColorStateList tintStates = new ColorStateList(
                             new int[][] {
                                     new int[] { android.R.attr.state_selected },
@@ -229,6 +231,8 @@ public class ThemeManager {
     }
 
     private void applySuggestionsColors(int candidateFontColor) {
+        int customAccent = getCustomAccentColor();
+        int resolvedColor = customAccent != 0 ? customAccent : ContextCompat.getColor(mContext, candidateFontColor);
         LinearLayout suggestions = mRootView.findViewById(R.id.suggestions);
 
         if (suggestions != null) {
@@ -242,9 +246,23 @@ public class ThemeManager {
                 Button candidateButton = child.findViewById(R.id.text);
 
                 if (candidateButton != null) {
-                    candidateButton.setTextColor(ContextCompat.getColor(mContext, candidateFontColor));
+                    candidateButton.setTextColor(resolvedColor);
                 }
             }
+        }
+    }
+
+
+    // Returns 0 when no custom accent is selected.
+    private int getCustomAccentColor() {
+        String value = mPrefs.getCustomAccentColor();
+        if (value == null || value.trim().isEmpty()) {
+            return 0;
+        }
+        try {
+            return android.graphics.Color.parseColor(value);
+        } catch (IllegalArgumentException e) {
+            return 0;
         }
     }
 
