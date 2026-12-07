@@ -261,7 +261,7 @@ public final class UpdateChecker {
             return null;
         }
 
-        String prefix = "LeanKeyboardF" + BuildConfig.UPDATE_ASSET_LOCALE_TAG + "_v";
+        String prefix = "LumaKey" + BuildConfig.UPDATE_ASSET_LOCALE_TAG + "_v";
         for (int i = 0; i < assets.length(); i++) {
             JSONObject asset = assets.optJSONObject(i);
             if (asset == null) {
