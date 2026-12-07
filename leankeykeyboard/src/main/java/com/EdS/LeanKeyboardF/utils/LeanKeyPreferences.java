@@ -11,6 +11,7 @@ public final class LeanKeyPreferences {
     private static final String FORCE_SHOW_KEYBOARD = "forceShowKeyboard";
     private static final String ENLARGE_KEYBOARD = "enlargeKeyboard";
     private static final String KEYBOARD_THEME = "keyboardTheme";
+    private static final String CUSTOM_ACCENT_COLOR = "customAccentColor";
     public static final String THEME_DEFAULT = "Default";
     public static final String THEME_DARK = "Dark";
     public static final String THEME_DARK2 = "Dark2";
