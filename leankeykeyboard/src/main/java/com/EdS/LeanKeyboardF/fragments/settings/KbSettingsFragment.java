@@ -26,7 +26,7 @@ public class KbSettingsFragment extends BaseSettingsFragment {
 
         addNextAction(R.string.change_layout, () -> startGuidedFragment(new KbLayoutFragment()));
 
-        addNextAction(R.string.interface_settings, () -> startGuidedFragment(new KbInterfaceFragment()));
+        addNextAction(R.string.interface_settings, () -> startGuidedFragment(new KbInterfaceFragment()));\n\n        addNextAction(R.string.accent_color, () -> startGuidedFragment(new KbAccentFragment()));
 
         addNextAction(R.string.suggestions_settings, () -> startGuidedFragment(new KbSuggestionsFragment()));
 
