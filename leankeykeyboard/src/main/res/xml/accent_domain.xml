@@ -2,12 +2,13 @@
 <Keyboard android:keyWidth="@dimen/key_width" android:keyHeight="@dimen/key_height" android:horizontalGap="@dimen/keyboard_horizontal_gap" android:verticalGap="@dimen/keyboard_vertical_gap"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <Row>
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".ru" />
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".net" />
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".org" />
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".info" />
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".tv" />
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".me" />
-        <Key android:codes="46" android:keyWidth="42dip" android:keyLabel=".io" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".ru|.ru" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".net|.net" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".org|.org" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".info|.info" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".tv|.tv" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".me|.me" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".io|.io" />
+        <Key android:codes="46" android:keyWidth="52dip" android:keyLabel=".kg|.kg" />
     </Row>
 </Keyboard>
