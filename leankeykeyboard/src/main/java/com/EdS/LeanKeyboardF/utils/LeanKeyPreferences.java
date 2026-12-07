@@ -110,6 +110,18 @@ public final class LeanKeyPreferences {
         return mPrefs.getString(KEYBOARD_THEME, THEME_DARK3);
     }
 
+    public void setCustomAccentColor(String color) {
+        if (color == null || color.trim().isEmpty()) {
+            mPrefs.edit().remove(CUSTOM_ACCENT_COLOR).apply();
+        } else {
+            mPrefs.edit().putString(CUSTOM_ACCENT_COLOR, color.trim()).apply();
+        }
+    }
+
+    public String getCustomAccentColor() {
+        return mPrefs.getString(CUSTOM_ACCENT_COLOR, null);
+    }
+
     public void setSuggestionsEnabled(boolean enabled) {
         mPrefs.edit()
                 .putBoolean(SUGGESTIONS_ENABLED, enabled)
