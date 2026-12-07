@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Keyboard android:keyWidth="52dip" android:keyHeight="@dimen/key_height" android:horizontalGap="@dimen/keyboard_horizontal_gap" android:verticalGap="@dimen/keyboard_vertical_gap"
+<Keyboard android:keyWidth="54dip" android:keyHeight="@dimen/key_height" android:horizontalGap="@dimen/keyboard_horizontal_gap" android:verticalGap="@dimen/keyboard_vertical_gap"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <Row>
-        <Key android:codes="104" android:keyWidth="112dip" android:keyLabel="http://|http://" />
-    </Row>
-    <Row>
-        <Key android:codes="46" android:keyLabel=".ru|.ru" />
-        <Key android:codes="46" android:keyLabel=".net|.net" />
-        <Key android:codes="46" android:keyLabel=".org|.org" />
-        <Key android:codes="46" android:keyLabel=".info|.info" />
-        <Key android:codes="46" android:keyLabel=".tv|.tv" />
-        <Key android:codes="46" android:keyLabel=".me|.me" />
+        <Key android:codes="104" android:keyWidth="88dip" android:keyLabel="http://|http://" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".ru|.ru" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".net|.net" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".org|.org" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".info|.info" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".tv|.tv" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".me|.me" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".io|.io" />
+        <Key android:codes="46" android:keyWidth="54dip" android:keyLabel=".kg|.kg" />
     </Row>
 </Keyboard>
