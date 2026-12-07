@@ -247,12 +247,14 @@ public class LeanbackKeyboardContainer {
         // last entry of the row, so focus navigation, the selector and touch
         // handling treat it like the five clipboard buttons.
         mMoveButton = mRootView.findViewById(R.id.action_move);
+        // Action column order: Select All, Copy, Cut, Paste, Clipboard history.
+        // Floating layout adds Move as the final (sixth) action.
         mClipboardButtons = new View[mMoveButton != null ? 6 : 5];
-        mClipboardButtons[0] = mRootView.findViewById(R.id.action_clear);
-        mClipboardButtons[1] = mRootView.findViewById(R.id.action_select_all);
-        mClipboardButtons[2] = mRootView.findViewById(R.id.action_copy);
-        mClipboardButtons[3] = mRootView.findViewById(R.id.action_cut);
-        mClipboardButtons[4] = mRootView.findViewById(R.id.action_paste);
+        mClipboardButtons[0] = mRootView.findViewById(R.id.action_select_all);
+        mClipboardButtons[1] = mRootView.findViewById(R.id.action_copy);
+        mClipboardButtons[2] = mRootView.findViewById(R.id.action_cut);
+        mClipboardButtons[3] = mRootView.findViewById(R.id.action_paste);
+        mClipboardButtons[4] = mRootView.findViewById(R.id.action_buffer);
         if (mMoveButton != null) {
             mClipboardButtons[5] = mMoveButton;
         }
