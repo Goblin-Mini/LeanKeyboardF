@@ -104,4 +104,6 @@
     <string name="reset_floating_position">Скинути позицію клавіатури</string>
     <string name="floating_position_reset">Позицію клавіатури скинуто</string>
     <string name="floating_keyboard_applies_hint">Застосується, коли клавіатура відкриється наступного разу</string>
+    <string name="accent_color">Колірний акцент</string>
+    <string name="accent_color_desc">Виберіть колір із палітри або введіть HEX-код. Не застосовується до тем «М’ятна темна» та «Dynamic Color».</string>
 </resources>
