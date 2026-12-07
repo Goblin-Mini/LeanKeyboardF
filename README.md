@@ -145,5 +145,5 @@ See [LumaKey Releases](https://github.com/Goblin-Mini/LumaKey/releases) for rele
 ## Credits
 
 - **Original project:** [LeanKeyboard](https://github.com/yuliskov/LeanKeyboard) by [yuliskov](https://github.com/yuliskov)
-- **Original contributors:** [AmakerGame](https://github.com/AmakerGame)
+- **Original contributors:**[LeanKeyboardF](https://github.com/LeanKeyboardF/LeanKeyboardF) by [AmakerGame](https://github.com/AmakerGame)
 
