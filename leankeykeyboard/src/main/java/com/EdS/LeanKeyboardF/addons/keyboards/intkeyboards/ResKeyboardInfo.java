@@ -12,6 +12,7 @@ import java.util.List;
 
 public class ResKeyboardInfo implements KeyboardInfo {
     private static boolean sNeedUpdate;
+    private static final String DEFAULT_LAYOUTS_INITIALIZED = "defaultLayoutsInitialized";
     private boolean mEnabled;
     private String mLangCode;
     private String mLangName;
@@ -21,6 +22,8 @@ public class ResKeyboardInfo implements KeyboardInfo {
     public static List<KeyboardInfo> getAllKeyboardInfos(Context ctx) {
         List<KeyboardInfo> result = new ArrayList<>();
         String[] langs = ctx.getResources().getStringArray(R.array.additional_languages);
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
+        boolean initializeDefaults = !preferences.getBoolean(DEFAULT_LAYOUTS_INITIALIZED, false);
         for (final String langPair : langs) {
             String[] pairs = langPair.split("\\|");
             final String langName = pairs[0];
@@ -32,9 +35,23 @@ public class ResKeyboardInfo implements KeyboardInfo {
             info.setLangCode(langCode);
             info.setIsAzerty(isAzerty);
             info.setIsAbc(isAbc);
-            // sync with prefs
-            syncWithPrefs(ctx, info);
+            // On the first run after this update, enable English and Russian by default.
+            // Existing explicitly enabled layouts are preserved.
+            if (initializeDefaults && (("en_us".equals(langCode) && !isAzerty && !isAbc)
+                    || ("ru".equals(langCode) && !isAzerty && !isAbc))) {
+                info.setEnabled(true);
+            } else {
+                syncWithPrefs(ctx, info);
+            }
             result.add(info);
+        }
+        if (initializeDefaults) {
+            for (KeyboardInfo info : result) {
+                if (info.isEnabled()) {
+                    updatePrefs(ctx, info);
+                }
+            }
+            preferences.edit().putBoolean(DEFAULT_LAYOUTS_INITIALIZED, true).apply();
         }
         sNeedUpdate = false;
         return result;
@@ -50,7 +67,18 @@ public class ResKeyboardInfo implements KeyboardInfo {
 
     private static void syncWithPrefs(Context ctx, KeyboardInfo info) {
         final SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(ctx);
-        final boolean kbdEnabled = sharedPreferences.getBoolean(info.toString(), false);
+        final String uniqueKey = info.toString();
+        final String legacyKey = String.format("{Name: %s, Code: %s, IsAzerty: %b}",
+                info.getLangName(), info.getLangCode(), info.isAzerty());
+        final boolean defaultEnabled = false;
+        final boolean kbdEnabled;
+        if (sharedPreferences.contains(uniqueKey)) {
+            kbdEnabled = sharedPreferences.getBoolean(uniqueKey, defaultEnabled);
+        } else if (!info.isAbc() && sharedPreferences.contains(legacyKey)) {
+            kbdEnabled = sharedPreferences.getBoolean(legacyKey, defaultEnabled);
+        } else {
+            kbdEnabled = defaultEnabled;
+        }
         info.setEnabled(kbdEnabled);
     }
 
@@ -119,9 +147,9 @@ public class ResKeyboardInfo implements KeyboardInfo {
     @NonNull
     @Override
     public String toString() {
-        // NOTE: kept in the original format (without IsAbc) on purpose - this string is used
-        // as the SharedPreferences key for the "enabled" flag, so changing it here would reset
-        // the enabled/disabled state that users already saved for existing keyboards.
-        return String.format("{Name: %s, Code: %s, IsAzerty: %b}", mLangName, mLangCode, mIsAzerty);
+        // Include IsAbc so standard and ABC variants do not overwrite each
+        // other's enabled state. syncWithPrefs() migrates the old non-ABC key.
+        return String.format("{Name: %s, Code: %s, IsAzerty: %b, IsAbc: %b}",
+                mLangName, mLangCode, mIsAzerty, mIsAbc);
     }
 }
