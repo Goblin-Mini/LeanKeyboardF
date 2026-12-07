@@ -38,8 +38,7 @@ public class ResKeyboardInfo implements KeyboardInfo {
             // On the first run, enable the standard English, Russian and Ukrainian layouts by default.
             // Existing explicitly enabled layouts are preserved.
             if (initializeDefaults && (("en_us".equals(langCode) && !isAzerty && !isAbc)
-                    || ("ru".equals(langCode) && !isAzerty && !isAbc)
-                    || ("uk".equals(langCode) && !isAzerty && !isAbc))) {
+                    || ("ru".equals(langCode) && !isAzerty && !isAbc))) {
                 info.setEnabled(true);
             } else {
                 syncWithPrefs(ctx, info);
