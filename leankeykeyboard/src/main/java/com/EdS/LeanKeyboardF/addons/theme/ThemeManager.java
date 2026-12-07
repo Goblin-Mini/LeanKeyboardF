@@ -156,12 +156,12 @@ public class ThemeManager {
             int enterFontColor,
             int keyTextColor) {
 
+        int accentColor = getCustomAccentColor();
+        int activeColor = accentColor != 0 ? accentColor : ContextCompat.getColor(mContext, enterFontColor);
         RelativeLayout rootLayout = mRootView.findViewById(R.id.root_ime);
 
         if (rootLayout != null) {
             int backgroundColor = ContextCompat.getColor(mContext, keyboardBackground);
-            int accentColor = getCustomAccentColor();
-            int activeColor = accentColor != 0 ? accentColor : ContextCompat.getColor(mContext, enterFontColor);
             Drawable background = rootLayout.getBackground();
 
             if (background instanceof GradientDrawable) {
