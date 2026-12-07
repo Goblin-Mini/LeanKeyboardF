@@ -26,6 +26,8 @@ public class KbInterfaceFragment extends BaseSettingsFragment {
 
         addNextAction(R.string.change_theme, () -> startGuidedFragment(new KbThemeFragment()));
 
+        addNextAction(R.string.accent_color, () -> startGuidedFragment(new KbAccentFragment()));
+
         // Current size and Increase/Decrease live on their own screen.
         addNextAction(R.string.keyboard_size, () -> startGuidedFragment(new KbSizeFragment()));
 
