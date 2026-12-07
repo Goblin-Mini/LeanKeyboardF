@@ -176,8 +176,12 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                     mInputListener.onEntry(InputListener.ENTRY_TYPE_ACTION, 0, null);
                     // mContext.hideWindow(); // SmartYouTubeTV fix: force hide keyboard
                     return;
-                case KeyFocus.TYPE_CLIPBOARD: // User presses Clear, Select All, Copy, Cut, or Paste
-                    mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, focus.index, null);
+                case KeyFocus.TYPE_CLIPBOARD: // Select All, Copy, Cut, Paste, Clipboard history, Move
+                    if (focus.index == 4) {
+                        mContainer.onClipboardClick(mInputListener);
+                    } else {
+                        mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, focus.index, null);
+                    }
                     return;
                 case KeyFocus.TYPE_SUGGESTION:
                     if (mContainer.isShowingClipboardBuffer()) {
