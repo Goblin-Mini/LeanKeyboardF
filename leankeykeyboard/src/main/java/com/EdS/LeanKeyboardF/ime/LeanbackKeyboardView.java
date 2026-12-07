@@ -487,7 +487,7 @@ public class LeanbackKeyboardView extends FrameLayout {
                 mKeys[baseIndex + i].isInMiniKb = true;
                 KeyHolder holder = mKeys[baseIndex + i];
 
-                holder.isInvertible = i == 0; // uppercase first char
+                holder.isInvertible = i == 0 && (accentKey.codes == null || accentKey.codes.length == 0 || accentKey.codes[0] != -103); // uppercase first char, except lowercase http shortcut
             }
 
             invalidateAllKeys();
