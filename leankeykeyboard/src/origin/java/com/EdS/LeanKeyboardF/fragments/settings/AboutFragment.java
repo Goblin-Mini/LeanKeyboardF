@@ -12,14 +12,11 @@ import androidx.leanback.widget.GuidedAction;
 import com.EdS.LeanKeyboardF.helpers.Helpers;
 import com.EdS.LeanKeyboardF.helpers.MessageHelpers;
 import com.EdS.LeanKeyboardF.R;
-import com.EdS.LeanKeyboardF.helpers.UpdateChecker;
 
 import java.util.List;
 
 public class AboutFragment extends GuidedStepSupportFragment {
-    private static final String ORIGINAL_URL = "https://github.com/yuliskov/LeanKeyboard";
-    private static final String THIS_URL = "https://github.com/AmakerGame/LeanKeyboardF/tree/master";
-    private static final String[] URL_MAPPING = {ORIGINAL_URL, THIS_URL};
+    private static final String PROJECT_URL = "https://github.com/Goblin-Mini/LeanKeyboardF";
 
     @NonNull
     @Override
@@ -38,9 +35,7 @@ public class AboutFragment extends GuidedStepSupportFragment {
 
     @Override
     public void onCreateActions(@NonNull List<GuidedAction> actions, Bundle savedInstanceState) {
-        appendInfoAction(getString(R.string.about_original), actions);
         appendInfoAction(getString(R.string.about_this_program), actions);
-        appendInfoAction(getString(R.string.about_check_update), actions);
     }
 
     private void appendInfoAction(String textLine, List<GuidedAction> actions) {
@@ -55,12 +50,7 @@ public class AboutFragment extends GuidedStepSupportFragment {
     public void onGuidedActionClicked(GuidedAction action) {
         int idx = (int) action.getId();
 
-        if (idx == URL_MAPPING.length) {
-            UpdateChecker.checkForUpdate(this);
-            return;
-        }
-
-        String link = URL_MAPPING.length > idx ? URL_MAPPING[idx] : THIS_URL;
+        String link = PROJECT_URL;
 
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
 
@@ -75,6 +65,5 @@ public class AboutFragment extends GuidedStepSupportFragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        UpdateChecker.onReturnedFromPermissionSettings(getActivity());
     }
 }
