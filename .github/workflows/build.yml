@@ -78,12 +78,12 @@ jobs:
           mkdir -p keystore
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > keystore/kinozal-release.jks
           test -s keystore/kinozal-release.jks
-          cat > keystore/keystore.properties <<EOF
-storeFile=kinozal-release.jks
-storePassword=$STORE_PASSWORD
-keyAlias=$KEY_ALIAS
-keyPassword=$KEY_PASSWORD
-EOF
+          printf '%s\n' \
+            'storeFile=kinozal-release.jks' \
+            "storePassword=$STORE_PASSWORD" \
+            "keyAlias=$KEY_ALIAS" \
+            "keyPassword=$KEY_PASSWORD" \
+            > keystore/keystore.properties
           keytool -list -keystore keystore/kinozal-release.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
 
       - name: Build (${{ steps.validate.outputs.version }})
@@ -159,7 +159,7 @@ EOF
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.validate.outputs.version }}
-          name: LeanKeyboardF v${{ steps.validate.outputs.version }}
+          name: LumaKey v${{ steps.validate.outputs.version }}
           draft: true
           generate_release_notes: true
           fail_on_unmatched_files: true
