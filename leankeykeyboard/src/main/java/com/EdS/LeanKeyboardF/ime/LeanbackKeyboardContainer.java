@@ -927,7 +927,6 @@ public class LeanbackKeyboardContainer {
             return false;
         }
 
-        List<Key> keys = mMainKeyboardView.getKeyboard().getKeys();
         Key current = mMainKeyboardView.getKey(startFocus.index);
         if (current == null) {
             return false;
@@ -939,8 +938,8 @@ public class LeanbackKeyboardContainer {
         int bestIndex = -1;
         float bestScore = Float.MAX_VALUE;
 
-        for (int i = 0; i < keys.size(); i++) {
-            Key candidate = keys.get(i);
+        for (int i = 0; i < mMainKeyboardView.getKeyCount(); i++) {
+            Key candidate = mMainKeyboardView.getKey(i);
             if (candidate == current || candidate.codes == null || candidate.codes.length == 0) {
                 continue;
             }
