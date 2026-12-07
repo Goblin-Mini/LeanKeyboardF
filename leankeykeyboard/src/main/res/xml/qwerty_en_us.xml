@@ -52,7 +52,7 @@
         <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
         <Key android:codes="46" android:popupKeyboard="@xml/accent_slash" android:keyLabel="." />
         <Key android:codes="44" android:popupKeyboard="@xml/accent_slash" android:keyLabel="," />
-        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https" android:keyWidth="52dip" android:keyEdgeFlags="right" />
+        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="URL" android:keyWidth="40dip" android:keyEdgeFlags="right" />
     </Row>
     <Row android:rowEdgeFlags="bottom">
         <Key android:codes="-2" android:keyEdgeFlags="left" android:keyLabel="@string/keyboardview_keycode_mode_change" android:keyIcon="@drawable/ic_ime_symbols" />
