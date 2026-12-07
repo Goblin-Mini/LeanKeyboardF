@@ -29,6 +29,8 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                                                    LeanbackKeyboardContainer.DismissListener,
                                                    OnTouchListener, OnHoverListener, Runnable {
     public static final int CLICK_MOVEMENT_BLOCK_DURATION_MS = 500;
+    private static final int KEYCODE_INSERT_HTTPS = -101;
+    private static final int KEYCODE_INSERT_DOT_COM = -102;
     private static final boolean DEBUG = false;
     private static final int KEY_CHANGE_HISTORY_SIZE = 10;
     private static final long KEY_CHANGE_REVERT_TIME_MS = 100L;
@@ -336,6 +338,14 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
             case LeanbackKeyboardView.ASCII_PERIOD:
                 mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, text);
                 mContainer.onPeriodEntry();
+                return;
+            case KEYCODE_INSERT_HTTPS:
+                mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, "https://");
+                mContainer.onTextEntry();
+                return;
+            case KEYCODE_INSERT_DOT_COM:
+                mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, ".com");
+                mContainer.onTextEntry();
                 return;
             case LeanbackKeyboardView.KEYCODE_LANG_TOGGLE:
                 LeanbackDebugLog.d(mContext, TAG, "language change");
