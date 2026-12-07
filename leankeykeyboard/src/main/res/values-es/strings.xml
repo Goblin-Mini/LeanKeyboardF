@@ -46,7 +46,7 @@
     <string name="keyboardview_keycode_clipboard">Portapapeles</string>
     <string name="increase_kbd_size">Ampliar teclado</string>
     <string name="increase_kbd_size_desc">Aumentar tamaño del teclado</string>
-    <string name="kbd_activation_error2">Ocurrió un error. Intente activar %s con comandos abajo.\n\n%s\n\n%s</string>
+    <string name="kbd_activation_error2" formatted="false">Ocurrió un error. Intente activar %s con comandos abajo.\n\n%s\n\n%s</string>
     <string name="about_donate">Donar</string>
     <string name="about_web_site">Sitio Web</string>
     <string name="kbd_activation_error">No se pudo abrir los ajustes kdb del sistema.\nRedirigiendo al sitio con instrucciones manuales…</string>
