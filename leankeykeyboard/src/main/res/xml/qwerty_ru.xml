@@ -41,20 +41,25 @@
         <Key android:keyLabel="э" android:keyEdgeFlags="right" />
     </Row>
     <Row>
-        <Key android:keyLabel="я" android:keyWidth="20dip" android:keyEdgeFlags="left" />
-        <Key android:keyLabel="ч" android:keyWidth="20dip" />
-        <Key android:keyLabel="с" android:keyWidth="20dip" />
-        <Key android:keyLabel="м" android:keyWidth="20dip" />
-        <Key android:keyLabel="и" android:keyWidth="20dip" />
-        <Key android:keyLabel="т" android:keyWidth="20dip" />
-        <Key android:keyLabel="ь" android:keyWidth="20dip" />
-        <Key android:keyLabel="ъ" android:keyWidth="20dip" />
-        <Key android:keyLabel="б" android:keyWidth="20dip" />
-        <Key android:keyLabel="ю" android:keyWidth="20dip" />
+        <Key android:keyLabel="я" android:keyEdgeFlags="left" />
+        <Key android:keyLabel="ч" />
+        <Key android:keyLabel="с" />
+        <Key android:keyLabel="м" />
+        <Key android:keyLabel="и" />
+        <Key android:keyLabel="т" />
+        <Key android:keyLabel="ь" />
+        <Key android:keyLabel="ъ" />
+        <Key android:keyLabel="б" />
+        <Key android:keyLabel="ю" />
         <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" android:keyWidth="28dip" />
         <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https://" android:keyWidth="46dip" />
         <Key android:codes="-102" android:popupKeyboard="@xml/accent_domain" android:keyLabel=".com" android:keyWidth="40dip" />
-        <Key android:codes="-10" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_clipboard" android:keyIcon="@drawable/ic_ime_clipboard" android:keyWidth="28dip" />
+        <Key android:codes="-10" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_clipboard" android:keyIcon="@drawable/ic_ime_clipboard" />
+    </Row>
+    <Row>
+        <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
+        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https://" />
+        <Key android:codes="-102" android:popupKeyboard="@xml/accent_domain" android:keyLabel=".com" />
     </Row>
     <Row android:rowEdgeFlags="bottom">
         <Key android:codes="-2" android:keyLabel="@string/keyboardview_keycode_mode_change" android:keyIcon="@drawable/ic_ime_symbols" android:keyEdgeFlags="left" />
