@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "App version (versionName), e.g. 6.2.0"
+        description: "App version (versionName), e.g. 1.0.0"
         required: true
         type: string
       flavors:
@@ -60,35 +60,31 @@ jobs:
       - name: Make scripts executable
         run: chmod +x gradlew build.sh
 
-      # Use the same tracked keystore files as local release builds.
-      - name: Verify release keystore
+      # Import the existing Kinozal signing identity from repository Actions secrets.
+      - name: Prepare release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KINOZAL_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KINOZAL_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KINOZAL_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KINOZAL_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          properties_file="keystore/keystore.properties"
-          if [[ ! -s "$properties_file" ]]; then
-            echo "Missing keystore/keystore.properties in the checkout." >&2
-            exit 1
-          fi
-
-          store_file="$(sed -n 's/^storeFile=//p' "$properties_file" | head -n1 | tr -d '\r')"
-          case "$store_file" in
-            ""|*/*|..)
-              echo "Invalid storeFile entry in keystore/keystore.properties." >&2
-              exit 1
-              ;;
-          esac
-
-          if [[ ! -s "keystore/$store_file" ]]; then
-            echo "Release keystore file is missing from the keystore directory." >&2
-            exit 1
-          fi
-
-          for property in storePassword keyAlias keyPassword; do
-            if ! awk -F= -v key="$property" '$1 == key { sub(/\r$/, "", $2); if (length($2) > 0) found = 1 } END { exit !found }' "$properties_file"; then
-              echo "Missing or empty $property entry in keystore/keystore.properties." >&2
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "Missing Actions secret: KINOZAL_${name#KEYSTORE_}" >&2
               exit 1
             fi
           done
+          mkdir -p keystore
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > keystore/kinozal-release.jks
+          test -s keystore/kinozal-release.jks
+          cat > keystore/keystore.properties <<EOF
+storeFile=kinozal-release.jks
+storePassword=$STORE_PASSWORD
+keyAlias=$KEY_ALIAS
+keyPassword=$KEY_PASSWORD
+EOF
+          keytool -list -keystore keystore/kinozal-release.jks -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
 
       - name: Build (${{ steps.validate.outputs.version }})
         env:
@@ -152,7 +148,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.validate.outputs.version }}
-          name: LeanKeyboardF v${{ steps.validate.outputs.version }}
+          name: LumaKey v${{ steps.validate.outputs.version }}
           draft: true
           fail_on_unmatched_files: true
           body_path: ${{ steps.release-notes.outputs.path }}
@@ -175,7 +171,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: LeanKeyboardF-v${{ steps.validate.outputs.version }}
+          name: LumaKey-v${{ steps.validate.outputs.version }}
           path: ${{ steps.release-assets.outputs.files }}
           retention-days: 1
           if-no-files-found: error
