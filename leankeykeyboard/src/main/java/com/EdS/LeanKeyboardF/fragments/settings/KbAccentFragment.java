@@ -56,7 +56,7 @@ public class KbAccentFragment extends BaseSettingsFragment {
                     });
         }
 
-        addInfoAction(getString(R.string.accent_color_limit_title),\n                getString(R.string.accent_color_limit_desc));\n\n        addNextAction(R.string.accent_custom_hex, this::showHexDialog);
+        addNextAction(R.string.accent_custom_hex, this::showHexDialog);
         addNextAction(R.string.accent_reset, () -> {
             prefs.setCustomAccentColor(null);
             refreshActions();
