@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ime_name" translatable="false">LeanKeyboardF</string>
-    <string name="ime_service_name" translatable="false">LeanKeyboardF</string>
+    <string name="ime_name" translatable="false">LumaKey</string>
+    <string name="ime_service_name" translatable="false">LumaKey</string>
     <string name="word_separators">" .,;:!?
         ()[]*&amp;@{}/&lt;>_+=|"
     </string>
@@ -59,7 +59,14 @@
     <string name="kbd_activation_error">Can\'t open system kbd settings.\nRedirecting to site with manual instructions…</string>
     <string name="about_issue">Submit an issue</string>
     <string name="about_releases">Get a new version</string>
-    <string name="accent_color">Цветовой акцент</string>\n    <string name="accent_color_desc">Выберите цвет из палитры или задайте HEX-код</string>\n    <string name="accent_custom_hex">Ввести HEX-код</string>\n    <string name="accent_reset">Сбросить цветовой акцент</string>\n    <string name="accent_hex_title">HEX цвет</string>\n    <string name="accent_hex_hint">Например: #30C6B4</string>\n    <string name="accent_hex_invalid">Неверный HEX-код. Используйте формат #RRGGBB или #AARRGGBB</string>\n    <string name="kb_theme">Theme</string>
+    <string name="accent_color">Цветовой акцент</string>
+    <string name="accent_color_desc">Выберите цвет из палитры или задайте HEX-код</string>
+    <string name="accent_custom_hex">Ввести HEX-код</string>
+    <string name="accent_reset">Сбросить цветовой акцент</string>
+    <string name="accent_hex_title">HEX цвет</string>
+    <string name="accent_hex_hint">Например: #30C6B4</string>
+    <string name="accent_hex_invalid">Неверный HEX-код. Используйте формат #RRGGBB или #AARRGGBB</string>
+    <string name="kb_theme">Theme</string>
     <string name="kb_theme_desc">Keyboard Theme</string>
     <string name="change_theme">Change Theme</string>
     <string name="enable_suggestions">Enable suggestions</string>
