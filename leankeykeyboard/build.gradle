@@ -75,12 +75,6 @@ android {
             applicationId "com.lumakey.keyboard"
             // Play policy forbids an app distributed through Play from
             // downloading and prompting install of an APK from outside
-            // Play - updates must go through Play's own mechanism. This
-            // flag is how the shared About screen decides whether to show
-            // the GitHub-based "check for update" action at all.
-        }
-        origin {
-            dimension = "distribution"
             applicationId "com.lumakey.keyboard"
         }
 
@@ -157,14 +151,6 @@ android {
             def label = localeLabels[originalCode] ?: (originalCode ?: localeFlavor).toUpperCase()
             localeTag = "_EN+${label}"
         }
-
-        // Same tag used in the APK filename below, exposed at runtime so
-        // the in-app update checker (origin flavor only - see
-        // UpdateChecker) can build the exact asset filename for the
-        // release matching THIS variant's language combo, e.g.
-        // "LumaKey_EN+UA_v1.2.3_r.apk". Single source of truth:
-        // if this naming scheme ever changes, both places update together.
-        variant.buildConfigField "String", "UPDATE_ASSET_LOCALE_TAG", "\"${localeTag}\""
 
         variant.outputs.each { output ->
             def buildType = variant.buildType.name.take(1)
