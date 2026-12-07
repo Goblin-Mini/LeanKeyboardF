@@ -8,7 +8,7 @@ if (keystoreAvailable) {
 }
 
 android {
-    namespace 'com.EdS.LeanKeyboardF'
+    namespace 'com.lumakey.keyboard'
 
     // The app can change its locale at runtime. Keep all translations in the
     // base bundle so switching the app language never requests an absent split.
@@ -72,7 +72,7 @@ android {
     productFlavors {
         playstore {
             dimension = "distribution"   // присвоєння
-            applicationId "com.EdS.LeanKeyboardF"
+            applicationId "com.lumakey.keyboard"
             // Play policy forbids an app distributed through Play from
             // downloading and prompting install of an APK from outside
             // Play - updates must go through Play's own mechanism. This
@@ -82,7 +82,7 @@ android {
         }
         origin {
             dimension = "distribution"
-            applicationId "com.EdS.LeanKeyboardF"
+            applicationId "com.lumakey.keyboard"
             buildConfigField "boolean", "SUPPORTS_SELF_UPDATE", "true"
         }
 
