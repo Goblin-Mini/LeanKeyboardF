@@ -51,7 +51,7 @@
         <Key android:codes="109" android:popupKeyboard="@xml/shift_m" android:keyLabel="m" />
         <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
         <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https" android:keyWidth="52dip" />
-        <Key android:codes="-102" android:popupKeyboard="@xml/accent_domain" android:keyLabel=".com" android:keyWidth="44dip" />
+        <Key android:codes="46" android:popupKeyboard="@xml/accent_slash" android:keyLabel="." />
         <Key android:codes="44" android:popupKeyboard="@xml/accent_slash" android:keyEdgeFlags="right" android:keyLabel="," />
     </Row>
     <Row android:rowEdgeFlags="bottom">
