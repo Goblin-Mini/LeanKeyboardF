@@ -1,4 +1,4 @@
-![Logo of LeanKeyboardF](img/leankeykeyboard_logo_small.png "Logo of LeanKeyboardF") LeanKeyboardF
+LumaKey
 =========
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
