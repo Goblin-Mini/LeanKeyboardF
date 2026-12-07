@@ -78,12 +78,10 @@ android {
             // Play - updates must go through Play's own mechanism. This
             // flag is how the shared About screen decides whether to show
             // the GitHub-based "check for update" action at all.
-            buildConfigField "boolean", "SUPPORTS_SELF_UPDATE", "false"
         }
         origin {
             dimension = "distribution"
             applicationId "com.lumakey.keyboard"
-            buildConfigField "boolean", "SUPPORTS_SELF_UPDATE", "true"
         }
 
         create("all") {
