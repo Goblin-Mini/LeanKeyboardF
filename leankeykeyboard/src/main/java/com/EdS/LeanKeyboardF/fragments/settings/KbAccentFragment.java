@@ -4,6 +4,8 @@ import android.app.AlertDialog;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
 import android.text.InputType;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -39,7 +41,10 @@ public class KbAccentFragment extends BaseSettingsFragment {
 
         for (String[] color : PALETTE) {
             final String value = color[1];
-            addRadioAction(color[0] + "  " + value,
+            String label = "●  " + color[0];
+            SpannableString coloredLabel = new SpannableString(label);
+            coloredLabel.setSpan(new ForegroundColorSpan(Color.parseColor(value)), 0, 1, 0);
+            addRadioAction(coloredLabel,
                     () -> value.equalsIgnoreCase(prefs.getCustomAccentColor()),
                     checked -> {
                         if (checked) {
