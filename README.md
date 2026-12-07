@@ -1,172 +1,149 @@
-LumaKey
-=========
+# LumaKey
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/LeanKeyboardF/LeanKeyboardF?include_prereleases&style=flat-square)](https://github.com/LeanKeyboardF/LeanKeyboardF/releases)
-[![GitHub stars](https://img.shields.io/github/stars/LeanKeyboardF/LeanKeyboardF?style=flat-square)](https://github.com/LeanKeyboardF/LeanKeyboardF/stargazers)
-[![GitHub all releases](https://img.shields.io/github/downloads/LeanKeyboardF/LeanKeyboardF/total?style=flat-square)](https://github.com/LeanKeyboardF/LeanKeyboardF/releases)
+[![Latest release](https://img.shields.io/github/v/release/Goblin-Mini/LumaKey?style=flat-square)](https://github.com/Goblin-Mini/LumaKey/releases)
+[![GitHub stars](https://img.shields.io/github/stars/Goblin-Mini/LumaKey?style=flat-square)](https://github.com/Goblin-Mini/LumaKey/stargazers)
+[![GitHub downloads](https://img.shields.io/github/downloads/Goblin-Mini/LumaKey/total?style=flat-square)](https://github.com/Goblin-Mini/LumaKey/releases)
 
-**LeanKeyboardF** is a fork of [LeanKeyboard](https://github.com/yuliskov/LeanKeyboard) — a lightweight keyboard designed for Android-based set-top boxes and TVs.
+**LumaKey** is an enhanced Android TV keyboard based on [LeanKeyboard](https://github.com/yuliskov/LeanKeyboard). It is designed for Android TV devices and set-top boxes, with remote-friendly navigation, voice input, clipboard tools, and additional customization options.
 
-> **What is LeanKeyboard?**  
-> [Click here to read the original LeanKeyboard README](https://github.com/LeanKeyboardF/LeanKeyboardF/blob/master/READMEoriginal.md)
+> **Original project:** [LeanKeyboard](https://github.com/yuliskov/LeanKeyboard)  
+> The original project documentation is available in [READMEoriginal.md](./READMEoriginal.md).
 
-### About this fork
+## About LumaKey
 
-LeanKeyboardF aims to extend the original project with additional tools for keyboard customization, bug fixes, and new features while keeping the core experience intact.
+LumaKey continues the LeanKeyboard-based project with additional features, compatibility improvements, and bug fixes while preserving its lightweight TV-oriented keyboard experience.
 
-- **Author / Maintainer**: [AmakerGame](https://github.com/AmakerGame) (Edytor-Studio Core)
-- **Base project**: [yuliskov/LeanKeyboard](https://github.com/yuliskov/LeanKeyboard)
-- **This project**: [LeanKeyboardF/LeanKeyboardF](https://github.com/LeanKeyboardF/LeanKeyboardF/tree/master)
-- **Site**: [leankeyboardf.github.io](https://leankeyboardf.github.io/)
-- **XDA Forums thread**: [xdaforums.com/t/leankeyboardf.4799086](https://xdaforums.com/t/leankeyboardf.4799086/)
+- **Project:** [Goblin-Mini/LumaKey](https://github.com/Goblin-Mini/LumaKey)
+- **Original keyboard:** [yuliskov/LeanKeyboard](https://github.com/yuliskov/LeanKeyboard)
+- **License:** MIT
 
 ---
 
-### Screenshots
+## Screenshots
 
 <p align="center">
-  <img src="img/screenshots/settings.png" alt="LeanKeyboardF settings screen with Change Layout, Interface, Suggestions, Clipboard buffer, Misc and About Application" width="48%">
-  <img src="img/screenshots/layout.png" alt="Keyboard layout selection with English, English (AZERTY), English (ABC), Russian, Ukrainian and more" width="48%">
+  <img src="img/screenshots/settings.png" alt="LumaKey settings screen" width="48%">
+  <img src="img/screenshots/layout.png" alt="LumaKey keyboard layout selection" width="48%">
 </p>
 
-<p align="center"><em>Settings (left) and keyboard layout selection (right)</em></p>
+<p align="center"><em>Settings and keyboard layout selection</em></p>
 
 ---
 
-### Features (inherited from LeanKeyboard)
+## Main features
 
-- Designed specifically for TV screens
-- Works with any remote controller
-- Supports dozens of languages
-- Does not depend on Google Services
-- **No root required**
+- Designed for TV screens and Android TV devices
+- Remote-control navigation
+- Support for multiple keyboard languages
+- Voice input
+- Clipboard action buttons: Select All, Copy, Cut, Paste, and Clear
+- Clipboard history
+- Keyboard size adjustment and floating keyboard
+- Light, dark, system, and Dynamic Color theme options
+- Customizable keyboard layouts, including ABC layout
+- Word learning and suggestions based on typing history
+- Recent words and quick insertion of the last used word
+- Accessibility options for handling text fields, physical keys, and remote voice buttons
+- Compatibility options for older Android versions
+- No root or Google Services required
 
-**Tips:**
-- Switch language using the language button or by long-pressing the space bar
-- Long-press the language button to select from available languages
+## Additional features
 
----
-
-### Added features
-
-- Keyboard size: https://github.com/yuliskov/LeanKeyboard/issues/73
-- Floating keyboard: https://github.com/yuliskov/LeanKeyboard/issues/47
-- Portuguese (Brazil) language: https://github.com/yuliskov/LeanKeyboard/issues/53
-- Portuguese (Portugal) language: https://github.com/yuliskov/LeanKeyboard/issues/80
-- Japanese language (日本語): interface translation and two 50-sound (gojūon) kana keyboards - hiragana (**日本語**) and katakana (**日本語 (カタカナ)**). The **゛゜** key changes the previous kana (か → が, は → ば → ぱ, つ → っ → づ, や → ゃ ...). Digits, punctuation and the five least used kana (ぬ ね む ゆ ろ) are on the Shift layer - or just long-press a key to get its second character
-- New keyboard themes: Light, System (follows device theme), and Dynamic Color (Material You, Android 12+)
-- Clipboard action row (Select All, Copy, Cut, Paste, Clear) next to the keyboard, with icon buttons
-- "Buffer" clipboard history key - shows recently copied/cut items to pick from
-- Learn Keyboard: learns words and word-pairs you type and suggests them, ranked by how often you use them - idea by [selivanoff](https://4pda.to/forum/index.php?showuser=1729354)
-- ABC layout for all languages supported in LeanKeyboardF
-- Last five words: quickly access the five most recently used words
-- Last word button: quickly insert the most recently used word
-- Clear word history: clear the recent word history from settings
-- **Advanced** subsection in **Settings → Misc** for troubleshooting options
-- **Legacy Android mode** for Android 4.4–6, providing improved compatibility with older Android versions
-- Compatibility fallbacks for older Android versions, including legacy layouts, icons, touch feedback and clipboard icon handling
-- Compatibility diagnostics through the `LbCompat` log tag when Debug logging is enabled
-- **In-app program updates**
-- **Accessibility** section in Settings, with an optional accessibility service for:
-  - **Text field detection** - shows the keyboard automatically when a text field gets focus but the system never asked for the keyboard on its own (common on some Android TV apps)
-  - **Physical key detection** - makes sure Enter, Alt, Shift and Escape from an attached hardware keyboard reach the keyboard even if the system doesn't deliver them on its own
-  - **Mic button interception** - while the keyboard is shown, the remote's voice/assist/search button starts the keyboard's own voice input instead of its usual action; a device-specific mic button can be assigned from Settings if the built-in codes don't match your remote
-- **Hide Activate Keyboard** / **Hide Accessibility** toggles in Settings → Interface, for tidying up the main Settings menu
+- **Clipboard action row** with Select All, Copy, Cut, Paste, and Clear buttons
+- **Clipboard history** to browse and insert recently copied or cut text
+- **Learn Keyboard** learns words and word pairs while typing and uses them for suggestions
+- **Last five words** for quick access to recently used words
+- **Last word button** to insert the most recently used word
+- **Clear word history** option in settings
+- **Floating keyboard** and adjustable keyboard size
+- **ABC layout** for supported languages
+- **Japanese kana layouts:** hiragana and katakana, with kana transformation and Shift-layer characters
+- **Theme options:** Light, Dark, System, and Dynamic Color (Android 12+)
+- **Advanced settings** for troubleshooting
+- **Legacy Android mode** for Android 4.4–6
+- **Accessibility settings:**
+  - **Text field detection** can show the keyboard when an application focuses a text field but does not request the input method
+  - **Physical key detection** helps forward Enter, Alt, Shift, and Escape from an attached hardware keyboard
+  - **Mic button interception** can start LumaKey voice input when the remote's voice/assist/search button is pressed while the keyboard is visible
+- **Hide Activate Keyboard** and **Hide Accessibility** options to keep the main settings menu tidy
 
 ---
 
-### Installation via ADB
+## Download and installation
 
-1. If you are not familiar with sideloading apps via ADB, read a tutorial (for example [this one](http://kodi.wiki/view/HOW-TO:Install_Kodi_on_Fire_TV)).
-2. Download the latest APK from the [Releases](https://github.com/LeanKeyboardF/LeanKeyboardF/releases) page.
-3. Install with ADB:
-   ```bash
-   adb install -r LeanKeyboardF.apk
-   ```
-4. Enjoy!
+Download the APK that matches your language from the [LumaKey Releases](https://github.com/Goblin-Mini/LumaKey/releases) page.
+
+Available release variants:
+- **EN** — English interface
+- **EN+RU** — English and Russian
+- **EN+UK** — English and Ukrainian
+
+For installation over an existing version, use:
+
+```bash
+adb install -r LumaKey_EN+RU_v1.0.0_r.apk
+```
+
+You can also install the APK manually by opening it on your Android device. If Android blocks installation, allow installation from the app used to open the APK.
+
+The **AAB** file in the release is intended for Google Play publishing. It cannot be installed directly like an APK.
+
+## Tips
+
+- Switch the keyboard language using the language button or by long-pressing the space bar.
+- Long-press the language button to choose an available language.
 
 ---
 
-### Debug logging
+## Accessibility setup
 
-Off by default. To trace physical-keyboard / mini-keyboard (accent popup) key
-handling on a device:
+Accessibility features are optional and disabled by default.
 
-1. Open **Settings -> Misc -> Advanced -> Debug logging** in the keyboard's own settings
-   screen and turn it on (it's off by default, so no extra logs are produced
-   normally).
+1. Open **Settings → Accessibility** in LumaKey. Android's system Accessibility settings will open.
+2. Find **LumaKey** in the list and enable its accessibility service.
+3. Return to LumaKey's **Settings → Accessibility → Settings** and enable only the features you need.
+
+Available options:
+- **Text field detection** — shows the keyboard when a text field receives focus but the application does not request the keyboard.
+- **Physical key detection** — forwards selected keys from an attached hardware keyboard when the system does not deliver them to the keyboard.
+- **Intercept Mic Button** — while the keyboard is visible, uses the remote's voice/assist/search button to start LumaKey voice input. When the keyboard is hidden, the button retains its normal behavior.
+- **Assign Mic Button** — captures the actual key code when a device's remote uses a non-standard microphone or AI button.
+
+Disabling an individual option stops its behavior. Disabling the LumaKey accessibility service in Android stops all accessibility features.
+
+---
+
+## Debug logging
+
+Debug logging is disabled by default.
+
+1. Open **Settings → Misc → Advanced → Debug logging** in LumaKey and enable it.
 2. Reproduce the issue.
-3. Read the logs over ADB:
-   ```bash
-   adb logcat -s LbImeService LeanbackImeService LbKbContainer LbKbController LbSuggestionsFactory LbCompat
-   ```
-   (these are the log tags used across the `ime` package, plus `LbCompat` from Legacy Android mode; drop the ones you
-   don't care about, or use `adb logcat | grep -E "LbImeService|LbKbContainer|LbKbController"`
-   if `-s` filters too aggressively on your ADB version).
-4. Turn the toggle back off when done - the app doesn't do it automatically.
+3. Collect logs over ADB:
+
+```bash
+adb logcat -s LbImeService LeanbackImeService LbKbContainer LbKbController LbSuggestionsFactory LbCompat
+```
+
+Turn debug logging off when finished.
 
 ---
 
-### Legacy Android mode (Android 4, 5, 6)
+## Legacy Android mode
 
-Off by default. If the keyboard doesn't work on an old device (it crashes when
-you type, or doesn't appear at all on Android 4.x), open
-**Settings -> Misc -> Advanced** and turn on **Legacy Android mode**. The
-keyboard service then avoids APIs added in Android 7 (`List.sort`,
-`Comparator.comparingInt`) and Android 5 (vector drawables, ripple, image
-tint) and uses older equivalents instead. With it off, nothing changes. The
-practical minimum is Android 4.4 (API 19). The change applies the next time
-the keyboard is opened.
+Legacy Android mode is intended for Android 4.4–6 and is disabled by default. If the keyboard crashes while typing or does not appear on an older device, open **Settings → Misc → Advanced** and enable **Legacy Android mode**.
 
-If you change `input_leanback*.xml` or `root_leanback*.xml`, mirror the change
-in the matching `*_compat.xml`.
+The practical minimum is Android 4.4 (API 19). The setting takes effect the next time the keyboard is opened.
 
 ---
 
-### Accessibility features
+## Changelog
 
-Off by default, and each switched on separately.
+See [LumaKey Releases](https://github.com/Goblin-Mini/LumaKey/releases) for release notes and downloads.
 
-1. Open **Settings -> Accessibility** in the keyboard's own settings screen.
-   This opens Android's system Accessibility list - find "LeanKeyboardF" there
-   and turn the service on (Android requires this extra step for any
-   accessibility service, it can't be turned on from inside the app alone).
-2. Back in the keyboard's own **Settings -> Accessibility -> Settings**
-   screen, turn on whichever features you want:
-   - **Text field detection** - shows the keyboard automatically when a text
-     field gets focus but nothing asked for the keyboard on its own.
-   - **Physical key detection** - forwards Enter/Alt/Shift/Escape from an
-     attached hardware keyboard to the keyboard's own handling for those
-     keys if the system doesn't deliver them on its own. Only does anything
-     together with **Settings -> Misc -> Physical keyboard support**, which
-     is what actually acts on Alt/Shift once it sees them.
-   - **Intercept Mic Button** - while the keyboard is shown, swallows the
-     remote's voice/assist/search button press and starts the keyboard's own
-     voice input instead. When the keyboard isn't shown, the button works as
-     usual. If your remote's mic/AI button doesn't react, use **Assign Mic
-     Button** on the same screen to press-and-capture its actual key code.
+## Credits
 
-Turning the checkboxes off stops the corresponding behavior; turning the
-service off in Android's Accessibility list stops both, regardless of the
-checkboxes.
-
----
-
-### Changelog
-
-See the [Releases](https://github.com/LeanKeyboardF/LeanKeyboardF/releases) page for the full changelog.
-
----
-
-### Contributors
-
-**Original LeanKeyboard contributors:**
-- [aglt](https://github.com/aglt) — Icelandic language
-- [rabin111](https://github.com/rabin111) — Thai language
-
-**Original developer:**
-- [yuliskov](https://github.com/yuliskov) — design & coding
-
-**LeanKeyboardF maintainer:**
-- [AmakerGame](https://github.com/AmakerGame) (Edytor-Studio Core)
+- **Original project:** [LeanKeyboard](https://github.com/yuliskov/LeanKeyboard) by [yuliskov](https://github.com/yuliskov)
+- **Original contributors:** [aglt](https://github.com/aglt) (Icelandic language), [rabin111](https://github.com/rabin111) (Thai language)
+- **Community history:** [LeanKeyboardF XDA thread](https://xdaforums.com/t/leankeyboardf.4799086/)
