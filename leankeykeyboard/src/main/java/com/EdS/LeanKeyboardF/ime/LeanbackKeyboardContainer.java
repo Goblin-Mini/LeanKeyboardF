@@ -532,7 +532,8 @@ public class LeanbackKeyboardContainer {
         for (int i = 0; i < mClipboardButtons.length; i++) {
             View button = mClipboardButtons[i];
             if (button != null) {
-                button.setSelected(focus.type == KeyFocus.TYPE_CLIPBOARD && focus.index == i);
+                button.setSelected((i == 4 && mShowingClipboardBuffer)
+                        || (focus.type == KeyFocus.TYPE_CLIPBOARD && focus.index == i));
             }
         }
 
@@ -1553,6 +1554,10 @@ public class LeanbackKeyboardContainer {
 
             if (mMainKeyboardView != null) {
                 mMainKeyboardView.setClipboardBufferActive(false);
+            }
+            if (mClipboardButtons != null && mClipboardButtons.length > 4
+                    && mClipboardButtons[4] != null) {
+                mClipboardButtons[4].setSelected(false);
             }
         }
     }
