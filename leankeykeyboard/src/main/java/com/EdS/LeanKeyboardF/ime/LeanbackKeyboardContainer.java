@@ -916,6 +916,70 @@ public class LeanbackKeyboardContainer {
         }
     }
 
+    /**
+     * Find the next real key in the same keyboard row for horizontal D-pad
+     * movement. Coordinate snapping through getNearestIndex() can select the
+     * current key again when key widths vary (URL shortcut keys are wider
+     * than ordinary keys), making the remote appear stuck.
+     */
+    private boolean focusHorizontalNeighbor(int direction, KeyFocus startFocus, KeyFocus nextFocus) {
+        if (direction != DIRECTION_LEFT && direction != DIRECTION_RIGHT) {
+            return false;
+        }
+
+        List<Key> keys = mMainKeyboardView.getKeyboard().getKeys();
+        Key current = mMainKeyboardView.getKey(startFocus.index);
+        if (current == null) {
+            return false;
+        }
+
+        final float currentCenterX = current.x + current.width / 2f;
+        final float currentCenterY = current.y + current.height / 2f;
+        Key best = null;
+        int bestIndex = -1;
+        float bestScore = Float.MAX_VALUE;
+
+        for (int i = 0; i < keys.size(); i++) {
+            Key candidate = keys.get(i);
+            if (candidate == current || candidate.codes == null || candidate.codes.length == 0) {
+                continue;
+            }
+
+            float candidateCenterX = candidate.x + candidate.width / 2f;
+            float candidateCenterY = candidate.y + candidate.height / 2f;
+            float dx = direction == DIRECTION_RIGHT
+                    ? candidateCenterX - currentCenterX
+                    : currentCenterX - candidateCenterX;
+            if (dx <= 0f) {
+                continue;
+            }
+
+            float verticalOverlap = Math.min(current.y + current.height, candidate.y + candidate.height)
+                    - Math.max(current.y, candidate.y);
+            float verticalDistance = Math.abs(candidateCenterY - currentCenterY);
+            // Prefer keys sharing the same row. A small center offset is allowed
+            // for staggered keyboard rows, but diagonally adjacent rows are not.
+            if (verticalOverlap <= 0f && verticalDistance > Math.max(current.height, candidate.height) * 0.45f) {
+                continue;
+            }
+
+            float score = verticalDistance * 4f + dx;
+            if (score < bestScore) {
+                bestScore = score;
+                best = candidate;
+                bestIndex = i;
+            }
+        }
+
+        if (best == null) {
+            return false;
+        }
+
+        offsetRect(mRect, mMainKeyboardView);
+        configureFocus(nextFocus, mRect, bestIndex, best, KeyFocus.TYPE_MAIN);
+        return true;
+    }
+
     public boolean getNextFocusInDirection(int direction, KeyFocus startFocus, KeyFocus nextFocus) {
         // Several branches below (Enter button right/down, last clipboard button down, ...) don't write
         // nextFocus at all. Without this the caller applied whatever stale focus was left in it, so focus
@@ -926,6 +990,9 @@ public class LeanbackKeyboardContainer {
 
         switch (startFocus.type) {
             case KeyFocus.TYPE_MAIN:
+                if (focusHorizontalNeighbor(direction, startFocus, nextFocus)) {
+                    return true;
+                }
                 Key key = getKey(startFocus.type, startFocus.index);
                 // Horizontal navigation must step by half the focused key's WIDTH.
                 // Using half its height makes D-pad RIGHT land back on wide keys such as
