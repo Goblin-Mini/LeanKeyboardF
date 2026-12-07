@@ -8,7 +8,7 @@ if (keystoreAvailable) {
 }
 
 android {
-    namespace 'com.lumakey.keyboard'
+    namespace 'com.EdS.LeanKeyboardF'
 
     // The app can change its locale at runtime. Keep all translations in the
     // base bundle so switching the app language never requests an absent split.
