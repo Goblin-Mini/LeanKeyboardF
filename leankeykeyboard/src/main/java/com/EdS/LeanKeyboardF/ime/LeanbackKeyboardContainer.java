@@ -526,6 +526,16 @@ public class LeanbackKeyboardContainer {
      * @param animate animate transition
      */
     private void setKbFocus(final KeyFocus focus, final boolean forceFocusChange, final boolean animate) {
+        // Reflect D-pad focus on the clipboard action itself. The focus
+        // rectangle is drawn separately, so ImageButton state must be updated
+        // explicitly for stateful icon tinting to work.
+        for (int i = 0; i < mClipboardButtons.length; i++) {
+            View button = mClipboardButtons[i];
+            if (button != null) {
+                button.setSelected(focus.type == KeyFocus.TYPE_CLIPBOARD && focus.index == i);
+            }
+        }
+
         boolean clicked = true;
         if (!focus.equals(mCurrKeyInfo) || forceFocusChange) {
             LeanbackKeyboardView prevView = mPrevView;
