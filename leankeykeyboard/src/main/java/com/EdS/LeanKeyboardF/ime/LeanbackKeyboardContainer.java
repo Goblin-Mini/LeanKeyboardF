@@ -1654,6 +1654,10 @@ public class LeanbackKeyboardContainer {
         if (mMainKeyboardView != null) {
             mMainKeyboardView.setClipboardBufferActive(true);
         }
+        if (mClipboardButtons != null && mClipboardButtons.length > 4
+                && mClipboardButtons[4] != null) {
+            mClipboardButtons[4].setSelected(true);
+        }
     }
 
     public void hideClipboardBuffer() {
@@ -1663,6 +1667,10 @@ public class LeanbackKeyboardContainer {
 
         if (mMainKeyboardView != null) {
             mMainKeyboardView.setClipboardBufferActive(false);
+        }
+        if (mClipboardButtons != null && mClipboardButtons.length > 4
+                && mClipboardButtons[4] != null) {
+            mClipboardButtons[4].setSelected(false);
         }
     }
 
