@@ -49,7 +49,7 @@
         <Key android:keyLabel="т" />
         <Key android:keyLabel="ь" android:popupKeyboard="@xml/accent_ru_extra" />
         <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
-        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https://" android:keyWidth="68dip" />
+        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https" android:keyWidth="52dip" />
         <Key android:keyLabel="ю" />
         <Key android:codes="-102" android:popupKeyboard="@xml/accent_domain" android:keyLabel=".com" android:keyWidth="44dip" android:keyEdgeFlags="right" />
     </Row>
