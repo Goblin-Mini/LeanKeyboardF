@@ -2,6 +2,7 @@ package com.EdS.LeanKeyboardF.addons.theme;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.annotation.TargetApi;
 import android.graphics.PorterDuff;
@@ -155,6 +156,8 @@ public class ThemeManager {
             int enterFontColor,
             int keyTextColor) {
 
+        int accentColor = getCustomAccentColor();
+        int activeColor = accentColor != 0 ? accentColor : ContextCompat.getColor(mContext, enterFontColor);
         RelativeLayout rootLayout = mRootView.findViewById(R.id.root_ime);
 
         if (rootLayout != null) {
@@ -185,7 +188,7 @@ public class ThemeManager {
         Button enterButton = mRootView.findViewById(R.id.enter);
 
         if (enterButton != null) {
-            enterButton.setTextColor(ContextCompat.getColor(mContext, enterFontColor));
+            enterButton.setTextColor(activeColor);
         }
 
         LeanbackKeyboardView keyboardView = mRootView.findViewById(R.id.main_keyboard);
@@ -196,7 +199,7 @@ public class ThemeManager {
 
         int[] actionButtonIds = {
                 R.id.action_clear, R.id.action_select_all, R.id.action_copy,
-                R.id.action_cut, R.id.action_paste, R.id.action_move
+                R.id.action_cut, R.id.action_paste, R.id.action_buffer, R.id.action_move
         };
 
         for (int id : actionButtonIds) {
@@ -212,13 +215,24 @@ public class ThemeManager {
                     // same job on every version.
                     actionButton.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
                 } else {
-                    ImageViewCompat.setImageTintList(actionButton, android.content.res.ColorStateList.valueOf(tint));
+                    int activeTint = activeColor;
+                    ColorStateList tintStates = new ColorStateList(
+                            new int[][] {
+                                    new int[] { android.R.attr.state_selected },
+                                    new int[] { android.R.attr.state_focused },
+                                    new int[] {}
+                            },
+                            new int[] { activeTint, activeTint, tint }
+                    );
+                    ImageViewCompat.setImageTintList(actionButton, tintStates);
                 }
             }
         }
     }
 
     private void applySuggestionsColors(int candidateFontColor) {
+        int customAccent = getCustomAccentColor();
+        int resolvedColor = customAccent != 0 ? customAccent : ContextCompat.getColor(mContext, candidateFontColor);
         LinearLayout suggestions = mRootView.findViewById(R.id.suggestions);
 
         if (suggestions != null) {
@@ -232,9 +246,28 @@ public class ThemeManager {
                 Button candidateButton = child.findViewById(R.id.text);
 
                 if (candidateButton != null) {
-                    candidateButton.setTextColor(ContextCompat.getColor(mContext, candidateFontColor));
+                    candidateButton.setTextColor(resolvedColor);
                 }
             }
+        }
+    }
+
+
+    // Returns 0 when no custom accent is selected.
+    private int getCustomAccentColor() {
+        String theme = mPrefs.getCurrentTheme();
+        if (LeanKeyPreferences.THEME_DARK2.equals(theme)
+                || LeanKeyPreferences.THEME_DYNAMIC.equals(theme)) {
+            return 0;
+        }
+        String value = mPrefs.getCustomAccentColor();
+        if (value == null || value.trim().isEmpty()) {
+            return 0;
+        }
+        try {
+            return android.graphics.Color.parseColor(value);
+        } catch (IllegalArgumentException e) {
+            return 0;
         }
     }
 

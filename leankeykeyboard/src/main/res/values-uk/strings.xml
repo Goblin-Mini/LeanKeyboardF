@@ -70,18 +70,7 @@
     <string name="clipboard_buffer_desc">Останні скопійовані або вирізані елементи, спільні із системним буфером обміну</string>
     <string name="clear_clipboard_buffer">Очистити</string>
     <string name="clear_clipboard_buffer_message">Очищено буфер</string>
-    <string name="about_original">GitHub LeanKeyboard</string>
     <string name="about_this_program">GitHub LeanKeyboardF</string>
-    <string name="about_check_update">Перевірити оновлення</string>
-    <string name="update_checking_toast">Перевірка оновлень…</string>
-    <string name="update_latest_toast">У вас уже остання версія</string>
-    <string name="update_found_toast">Знайдено оновлення %1$s</string>
-    <string name="update_error_toast">Не вдалося перевірити оновлення</string>
-    <string name="update_permission_needed_toast">Для оновлення потрібен дозвіл на встановлення з невідомих джерел — відкриваю налаштування</string>
-    <string name="update_permission_denied_toast">Оновлення скасовано: дозвіл не надано</string>
-    <string name="update_downloading_toast">Завантаження оновлення…</string>
-    <string name="update_download_error_toast">Не вдалося завантажити оновлення</string>
-    <string name="update_no_asset_toast">Не вдалося знайти файл для вашої мовної збірки — відкриваю сторінку релізу</string>
     <string name="settings">Налаштування</string>
     <string name="settings_desc">Додаткові налаштування</string>
     <string name="physical_keyboard_mode">Підтримка фізичної клавіатури</string>
@@ -92,8 +81,6 @@
     <string name="advanced_desc">Діагностика, підтримка старих Android і нестабільні релізи</string>
     <string name="legacy_android_compat">Режим старих Android</string>
     <string name="legacy_android_compat_desc">Для Android 4, 5 і 6: використовує старі API та запасні рішення замість функцій, доданих в Android 7+. Увімкніть, якщо клавіатура не працює на вашому пристрої</string>
-    <string name="unstable_updates">Нестабільні релізи</string>
-    <string name="unstable_updates_desc">Дозволяє оновлюватися й на пре-релізи (бета), а не лише на стабільні версії</string>
     <string name="keyboard_size">Розмір</string>
     <string name="keyboard_size_desc">Поточний розмір: %1$s. Збільшити або зменшити клавіатуру</string>
     <string name="increase_size">Збільшити</string>
@@ -105,7 +92,7 @@
     <string name="size_normal">Звичайний</string>
     <string name="size_large">Великий</string>
     <string name="size_xlarge">Дуже великий</string>
-    <string name="hide_activate_keyboard">Приховати активацію клавіатури</string>
+    <string name="hide_activate_keyboard">Приховати пункт «Активувати клавіатуру»</string>
     <string name="hide_activate_keyboard_desc">Приховує пункт \"Активувати клавіатуру\" в головному меню</string>
     <string name="current_size">Поточний розмір: %1$s</string>
     <string name="keyboard_size_hint">Новий розмір застосується, коли клавіатура відкриється наступного разу</string>
@@ -117,4 +104,6 @@
     <string name="reset_floating_position">Скинути позицію клавіатури</string>
     <string name="floating_position_reset">Позицію клавіатури скинуто</string>
     <string name="floating_keyboard_applies_hint">Застосується, коли клавіатура відкриється наступного разу</string>
+    <string name="accent_color">Колірний акцент</string>
+    <string name="accent_color_desc">Виберіть колір із палітри або введіть HEX-код. Не застосовується до тем «М’ятна темна» та «Dynamic Color».</string>
 </resources>

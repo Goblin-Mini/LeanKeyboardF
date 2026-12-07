@@ -49,16 +49,17 @@
         <Key android:codes="98"  android:popupKeyboard="@xml/shift_b" android:keyLabel="b" />
         <Key android:codes="110" android:popupKeyboard="@xml/accent_n" android:keyLabel="n" />
         <Key android:codes="109" android:popupKeyboard="@xml/shift_m" android:keyLabel="m" />
-        <Key android:codes="44"  android:keyLabel="," />
-        <Key android:codes="46"  android:keyLabel="." />
-        <Key android:codes="45"  android:keyLabel="-" />
-        <Key android:codes="-10" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_clipboard" android:keyIcon="@drawable/ic_ime_clipboard" />
+        <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
+        <Key android:codes="46" android:popupKeyboard="@xml/accent_slash" android:keyLabel="." />
+        <Key android:codes="44" android:popupKeyboard="@xml/accent_slash" android:keyLabel="," />
+        <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="URL" android:keyWidth="40dip" android:keyEdgeFlags="right" />
     </Row>
     <Row android:rowEdgeFlags="bottom">
         <Key android:codes="-2" android:keyEdgeFlags="left" android:keyLabel="@string/keyboardview_keycode_mode_change" android:keyIcon="@drawable/ic_ime_symbols" />
         <Key android:codes="-1" android:keyLabel="@string/keyboardview_keycode_shift" android:keyIcon="@drawable/ic_ime_shift_off" />
         <Key android:codes="-9" android:keyLabel="@string/keyboardview_keycode_lang" android:keyIcon="@drawable/ic_ime_world" />
-        <Key android:codes="32" android:keyLabel="@string/keyboardview_keycode_space" android:keyIcon="@drawable/ic_ime_space" android:keyWidth="@dimen/space_key_width" />
+        <Key android:codes="32" android:keyLabel="@string/keyboardview_keycode_space" android:keyIcon="@drawable/ic_ime_space" android:keyWidth="148dip" />
+        <Key android:codes="33" android:keyLabel="!" />
         <Key android:codes="-7" android:keyLabel="@string/keyboardview_keycode_voice" android:keyIcon="@drawable/ic_ime_voice" android:popupKeyboard="@xml/accent_voice" />
         <Key android:codes="-3" android:keyLabel="@string/keyboardview_keycode_left" android:keyIcon="@drawable/ic_ime_left_arrow" />
         <Key android:codes="-4" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_right" android:keyIcon="@drawable/ic_ime_right_arrow" />

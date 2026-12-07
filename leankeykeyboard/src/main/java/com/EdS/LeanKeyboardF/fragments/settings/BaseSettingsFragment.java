@@ -45,11 +45,11 @@ public class BaseSettingsFragment extends GuidedStepSupportFragment {
         addRadioAction(getString(titleRedId), getChecked, onChecked);
     }
 
-    protected void addRadioAction(String title, GetChecked getChecked, OnChecked onChecked) {
+    protected void addRadioAction(CharSequence title, GetChecked getChecked, OnChecked onChecked) {
         mCheckedActions.put(mId++, new RadioAction(title, getChecked, onChecked));
     }
 
-    protected void addRadioAction(String title, String desc, GetChecked getChecked, OnChecked onChecked) {
+    protected void addRadioAction(CharSequence title, String desc, GetChecked getChecked, OnChecked onChecked) {
         mCheckedActions.put(mId++, new RadioAction(title, desc, getChecked, onChecked));
     }
 
@@ -233,11 +233,11 @@ public class BaseSettingsFragment extends GuidedStepSupportFragment {
     }
 
     private static class RadioAction extends CheckedAction {
-        public RadioAction(String title, GetChecked getChecked, OnChecked onChecked) {
+        public RadioAction(CharSequence title, GetChecked getChecked, OnChecked onChecked) {
             super(title, getChecked, onChecked);
         }
 
-        public RadioAction(String title, String desc, GetChecked getChecked, OnChecked onChecked) {
+        public RadioAction(CharSequence title, String desc, GetChecked getChecked, OnChecked onChecked) {
             super(title, desc, getChecked, onChecked);
         }
 
@@ -251,20 +251,20 @@ public class BaseSettingsFragment extends GuidedStepSupportFragment {
         private final String mDesc;
         private final GetChecked mGetChecked;
         private final OnChecked mOnChecked;
-        private final String mTitle;
+        private final CharSequence mTitle;
 
-        public CheckedAction(String title, GetChecked getChecked, OnChecked onChecked) {
+        public CheckedAction(CharSequence title, GetChecked getChecked, OnChecked onChecked) {
             this(title, null, getChecked, onChecked);
         }
 
-        public CheckedAction(String title, String desc, GetChecked getChecked, OnChecked onChecked) {
+        public CheckedAction(CharSequence title, String desc, GetChecked getChecked, OnChecked onChecked) {
             mTitle = title;
             mDesc = desc;
             mGetChecked = getChecked;
             mOnChecked = onChecked;
         }
 
-        public String getTitle() {
+        public CharSequence getTitle() {
             return mTitle;
         }
 

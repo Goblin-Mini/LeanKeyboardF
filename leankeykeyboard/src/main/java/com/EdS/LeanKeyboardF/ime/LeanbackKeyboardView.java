@@ -347,6 +347,10 @@ public class LeanbackKeyboardView extends FrameLayout {
         return mKeys != null && mKeys.length != 0 && index >= 0 && index < mKeys.length ? mKeys[index].key : null;
     }
 
+    public int getKeyCount() {
+        return mKeys == null ? 0 : mKeys.length;
+    }
+
     public Keyboard getKeyboard() {
         return mKeyboard;
     }
@@ -483,7 +487,7 @@ public class LeanbackKeyboardView extends FrameLayout {
                 mKeys[baseIndex + i].isInMiniKb = true;
                 KeyHolder holder = mKeys[baseIndex + i];
 
-                holder.isInvertible = i == 0; // uppercase first char
+                holder.isInvertible = i == 0 && (accentKey.codes == null || accentKey.codes.length == 0 || accentKey.codes[0] != -103); // uppercase first char, except lowercase http shortcut
             }
 
             invalidateAllKeys();

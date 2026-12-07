@@ -29,6 +29,9 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                                                    LeanbackKeyboardContainer.DismissListener,
                                                    OnTouchListener, OnHoverListener, Runnable {
     public static final int CLICK_MOVEMENT_BLOCK_DURATION_MS = 500;
+    private static final int KEYCODE_INSERT_HTTPS = -101;
+    private static final int KEYCODE_INSERT_DOT_COM = -102;
+    private static final int KEYCODE_INSERT_HTTP = -103;
     private static final boolean DEBUG = false;
     private static final int KEY_CHANGE_HISTORY_SIZE = 10;
     private static final long KEY_CHANGE_REVERT_TIME_MS = 100L;
@@ -174,8 +177,12 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                     mInputListener.onEntry(InputListener.ENTRY_TYPE_ACTION, 0, null);
                     // mContext.hideWindow(); // SmartYouTubeTV fix: force hide keyboard
                     return;
-                case KeyFocus.TYPE_CLIPBOARD: // User presses Clear, Select All, Copy, Cut, or Paste
-                    mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, focus.index, null);
+                case KeyFocus.TYPE_CLIPBOARD: // Select All, Copy, Cut, Paste, Clipboard history, Move
+                    if (focus.index == 4) {
+                        mContainer.onClipboardClick(mInputListener);
+                    } else {
+                        mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, focus.index, null);
+                    }
                     return;
                 case KeyFocus.TYPE_SUGGESTION:
                     if (mContainer.isShowingClipboardBuffer()) {
@@ -336,6 +343,18 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
             case LeanbackKeyboardView.ASCII_PERIOD:
                 mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, text);
                 mContainer.onPeriodEntry();
+                return;
+            case KEYCODE_INSERT_HTTPS:
+                mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, "https://");
+                mContainer.onTextEntry();
+                return;
+            case KEYCODE_INSERT_HTTP:
+                mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, "http://");
+                mContainer.onTextEntry();
+                return;
+            case KEYCODE_INSERT_DOT_COM:
+                mInputListener.onEntry(InputListener.ENTRY_TYPE_STRING, keyCode, ".com");
+                mContainer.onTextEntry();
                 return;
             case LeanbackKeyboardView.KEYCODE_LANG_TOGGLE:
                 LeanbackDebugLog.d(mContext, TAG, "language change");
@@ -662,8 +681,14 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                 final int index = i;
                 View clipboardButton = mContainer.getClipboardButton(index);
                 if (clipboardButton != null) {
-                    clipboardButton.setOnClickListener(v ->
-                            mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, index, null));
+                    clipboardButton.setOnClickListener(v -> {
+                        if (index == 4) {
+                            // The last fixed action is Clipboard history.
+                            mContainer.onClipboardClick(mInputListener);
+                        } else {
+                            mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, index, null);
+                        }
+                    });
                 }
             }
 

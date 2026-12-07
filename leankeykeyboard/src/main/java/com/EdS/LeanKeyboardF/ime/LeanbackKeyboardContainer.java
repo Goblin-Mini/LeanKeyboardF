@@ -247,12 +247,14 @@ public class LeanbackKeyboardContainer {
         // last entry of the row, so focus navigation, the selector and touch
         // handling treat it like the five clipboard buttons.
         mMoveButton = mRootView.findViewById(R.id.action_move);
+        // Action column order: Select All, Copy, Cut, Paste, Clipboard history.
+        // Floating layout adds Move as the final (sixth) action.
         mClipboardButtons = new View[mMoveButton != null ? 6 : 5];
-        mClipboardButtons[0] = mRootView.findViewById(R.id.action_clear);
-        mClipboardButtons[1] = mRootView.findViewById(R.id.action_select_all);
-        mClipboardButtons[2] = mRootView.findViewById(R.id.action_copy);
-        mClipboardButtons[3] = mRootView.findViewById(R.id.action_cut);
-        mClipboardButtons[4] = mRootView.findViewById(R.id.action_paste);
+        mClipboardButtons[0] = mRootView.findViewById(R.id.action_select_all);
+        mClipboardButtons[1] = mRootView.findViewById(R.id.action_copy);
+        mClipboardButtons[2] = mRootView.findViewById(R.id.action_cut);
+        mClipboardButtons[3] = mRootView.findViewById(R.id.action_paste);
+        mClipboardButtons[4] = mRootView.findViewById(R.id.action_buffer);
         if (mMoveButton != null) {
             mClipboardButtons[5] = mMoveButton;
         }
@@ -524,6 +526,17 @@ public class LeanbackKeyboardContainer {
      * @param animate animate transition
      */
     private void setKbFocus(final KeyFocus focus, final boolean forceFocusChange, final boolean animate) {
+        // Reflect D-pad focus on the clipboard action itself. The focus
+        // rectangle is drawn separately, so ImageButton state must be updated
+        // explicitly for stateful icon tinting to work.
+        for (int i = 0; i < mClipboardButtons.length; i++) {
+            View button = mClipboardButtons[i];
+            if (button != null) {
+                button.setSelected((i == 4 && mShowingClipboardBuffer)
+                        || (focus.type == KeyFocus.TYPE_CLIPBOARD && focus.index == i));
+            }
+        }
+
         boolean clicked = true;
         if (!focus.equals(mCurrKeyInfo) || forceFocusChange) {
             LeanbackKeyboardView prevView = mPrevView;
@@ -914,6 +927,69 @@ public class LeanbackKeyboardContainer {
         }
     }
 
+    /**
+     * Find the next real key in the same keyboard row for horizontal D-pad
+     * movement. Coordinate snapping through getNearestIndex() can select the
+     * current key again when key widths vary (URL shortcut keys are wider
+     * than ordinary keys), making the remote appear stuck.
+     */
+    private boolean focusHorizontalNeighbor(int direction, KeyFocus startFocus, KeyFocus nextFocus) {
+        if (direction != DIRECTION_LEFT && direction != DIRECTION_RIGHT) {
+            return false;
+        }
+
+        Key current = mMainKeyboardView.getKey(startFocus.index);
+        if (current == null) {
+            return false;
+        }
+
+        final float currentCenterX = current.x + current.width / 2f;
+        final float currentCenterY = current.y + current.height / 2f;
+        Key best = null;
+        int bestIndex = -1;
+        float bestScore = Float.MAX_VALUE;
+
+        for (int i = 0; i < mMainKeyboardView.getKeyCount(); i++) {
+            Key candidate = mMainKeyboardView.getKey(i);
+            if (candidate == current || candidate.codes == null || candidate.codes.length == 0) {
+                continue;
+            }
+
+            float candidateCenterX = candidate.x + candidate.width / 2f;
+            float candidateCenterY = candidate.y + candidate.height / 2f;
+            float dx = direction == DIRECTION_RIGHT
+                    ? candidateCenterX - currentCenterX
+                    : currentCenterX - candidateCenterX;
+            if (dx <= 0f) {
+                continue;
+            }
+
+            float verticalOverlap = Math.min(current.y + current.height, candidate.y + candidate.height)
+                    - Math.max(current.y, candidate.y);
+            float verticalDistance = Math.abs(candidateCenterY - currentCenterY);
+            // Prefer keys sharing the same row. A small center offset is allowed
+            // for staggered keyboard rows, but diagonally adjacent rows are not.
+            if (verticalOverlap <= 0f && verticalDistance > Math.max(current.height, candidate.height) * 0.45f) {
+                continue;
+            }
+
+            float score = verticalDistance * 4f + dx;
+            if (score < bestScore) {
+                bestScore = score;
+                best = candidate;
+                bestIndex = i;
+            }
+        }
+
+        if (best == null) {
+            return false;
+        }
+
+        offsetRect(mRect, mMainKeyboardView);
+        configureFocus(nextFocus, mRect, bestIndex, best, KeyFocus.TYPE_MAIN);
+        return true;
+    }
+
     public boolean getNextFocusInDirection(int direction, KeyFocus startFocus, KeyFocus nextFocus) {
         // Several branches below (Enter button right/down, last clipboard button down, ...) don't write
         // nextFocus at all. Without this the caller applied whatever stale focus was left in it, so focus
@@ -924,7 +1000,15 @@ public class LeanbackKeyboardContainer {
 
         switch (startFocus.type) {
             case KeyFocus.TYPE_MAIN:
+                if (focusHorizontalNeighbor(direction, startFocus, nextFocus)) {
+                    return true;
+                }
                 Key key = getKey(startFocus.type, startFocus.index);
+                // Horizontal navigation must step by half the focused key's WIDTH.
+                // Using half its height makes D-pad RIGHT land back on wide keys such as
+                // URL shortcuts, so the focus appears stuck and OK keeps activating the
+                // same key. Vertical navigation still uses half the key height.
+                float horizontalStep = (float) startFocus.rect.width() / 2.0F;
                 float centerDelta = (float) startFocus.rect.height() / 2.0F;
                 float centerX = (float) startFocus.rect.centerX();
                 float centerY = (float) startFocus.rect.centerY();
@@ -934,14 +1018,14 @@ public class LeanbackKeyboardContainer {
 
                 if ((direction & DIRECTION_LEFT) != 0) {
                     if ((key.edgeFlags & Keyboard.EDGE_LEFT) == 0) {
-                        centerX = (float) startFocus.rect.left - centerDelta;
+                        centerX = (float) startFocus.rect.left - horizontalStep;
                     }
                 } else if ((direction & DIRECTION_RIGHT) != 0) {
                     if ((key.edgeFlags & Keyboard.EDGE_RIGHT) != 0) {
                         offsetRect(mRect, mClipboardContainer);
                         centerX = (float) mRect.centerX();
                     } else {
-                        centerX = (float) startFocus.rect.right + centerDelta;
+                        centerX = (float) startFocus.rect.right + horizontalStep;
                     }
                 }
 
@@ -1471,6 +1555,10 @@ public class LeanbackKeyboardContainer {
             if (mMainKeyboardView != null) {
                 mMainKeyboardView.setClipboardBufferActive(false);
             }
+            if (mClipboardButtons != null && mClipboardButtons.length > 4
+                    && mClipboardButtons[4] != null) {
+                mClipboardButtons[4].setSelected(false);
+            }
         }
     }
 
@@ -1571,6 +1659,10 @@ public class LeanbackKeyboardContainer {
         if (mMainKeyboardView != null) {
             mMainKeyboardView.setClipboardBufferActive(true);
         }
+        if (mClipboardButtons != null && mClipboardButtons.length > 4
+                && mClipboardButtons[4] != null) {
+            mClipboardButtons[4].setSelected(true);
+        }
     }
 
     public void hideClipboardBuffer() {
@@ -1580,6 +1672,10 @@ public class LeanbackKeyboardContainer {
 
         if (mMainKeyboardView != null) {
             mMainKeyboardView.setClipboardBufferActive(false);
+        }
+        if (mClipboardButtons != null && mClipboardButtons.length > 4
+                && mClipboardButtons[4] != null) {
+            mClipboardButtons[4].setSelected(false);
         }
     }
 

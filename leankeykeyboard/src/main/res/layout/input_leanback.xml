@@ -23,9 +23,6 @@
     <LinearLayout android:id="@+id/action_buttons" android:orientation="vertical" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content"
                   android:paddingTop="@dimen/action_buttons_top_offset"
                   android:layout_toRightOf="@id/keyboard_row" android:layout_alignTop="@id/keyboard_row" android:layout_alignBottom="@id/keyboard_row">
-        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/action_clear" android:layout_width="@dimen/action_button_width" android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="@dimen/keyboard_vertical_gap"
-                     android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside" android:padding="@dimen/action_button_padding"
-                     app:srcCompat="@drawable/ic_action_clear" android:contentDescription="@string/action_clear" />
         <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/action_select_all" android:layout_width="@dimen/action_button_width" android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="@dimen/keyboard_vertical_gap"
                      android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside" android:padding="@dimen/action_button_padding"
                      app:srcCompat="@drawable/ic_action_select_all" android:contentDescription="@string/action_select_all" />
@@ -38,6 +35,9 @@
         <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/action_paste" android:layout_width="@dimen/action_button_width" android:layout_height="0dp" android:layout_weight="1"
                      android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="centerInside" android:padding="@dimen/action_button_padding"
                      app:srcCompat="@drawable/ic_action_paste" android:contentDescription="@string/action_paste" />
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/action_buffer" android:layout_width="@dimen/action_button_width" android:layout_height="0dp" android:layout_weight="1"
+                     android:background="@drawable/bg_action_button_selected" android:scaleType="centerInside" android:padding="@dimen/action_button_padding"
+                     app:srcCompat="@drawable/ic_action_buffer" android:contentDescription="@string/clipboard_buffer" />
     </LinearLayout>
     <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_toRightOf="@id/action_buttons" android:layout_alignTop="@id/keyboard_row" android:layout_alignBottom="@id/keyboard_row" android:layout_alignParentRight="true">
         <Button android:id="@+id/enter" android:textSize="@dimen/enter_key_font_size" android:textColor="@color/enter_key_font_color" android:layout_gravity="center" android:background="@null" android:paddingLeft="@dimen/enter_key_padding_horizontal" android:paddingRight="@dimen/enter_key_padding_horizontal" android:layout_width="wrap_content" android:layout_height="@dimen/enter_key_height" android:text="@string/label_next_key" android:fontFamily="sans-serif-regular" />

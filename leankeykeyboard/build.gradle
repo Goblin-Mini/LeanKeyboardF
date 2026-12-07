@@ -31,7 +31,7 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
 
     defaultConfig {
-        applicationId "com.EdS.LeanKeyboardF"
+        applicationId "com.lumakey.keyboard"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode project.hasProperty('appVersionCode') ? (project.property('appVersionCode') as Integer) : 205
@@ -72,18 +72,11 @@ android {
     productFlavors {
         playstore {
             dimension = "distribution"   // присвоєння
-            applicationId "com.EdS.LeanKeyboardF"
-            // Play policy forbids an app distributed through Play from
-            // downloading and prompting install of an APK from outside
-            // Play - updates must go through Play's own mechanism. This
-            // flag is how the shared About screen decides whether to show
-            // the GitHub-based "check for update" action at all.
-            buildConfigField "boolean", "SUPPORTS_SELF_UPDATE", "false"
+            applicationId "com.lumakey.keyboard"
         }
         origin {
             dimension = "distribution"
-            applicationId "com.EdS.LeanKeyboardF"
-            buildConfigField "boolean", "SUPPORTS_SELF_UPDATE", "true"
+            applicationId "com.lumakey.keyboard"
         }
 
         create("all") {
@@ -104,18 +97,10 @@ android {
     def densityQualifiers = ["hdpi", "mdpi", "xhdpi", "xxhdpi", "xxxhdpi", "tvdpi", "ldpi", "nodpi", "anydpi"]
     def excludedLocales = ["ar-rXB"]
 
-    def detectedLocales = valuesDirs
-            .collect { it.name.replace("values-", "") }
-            .findAll { code -> !densityQualifiers.any { q -> code.endsWith(q) } }
-            .findAll { code -> !excludedLocales.contains(code) }
-            .unique()
-            .sort()
+    def detectedLocales = ["ru", "uk"].findAll { code -> file("src/main/res/values-${code}").isDirectory() }
 
     def localeLabels = [
-            "uk": "UA", "ru": "RU", "de": "DE", "fr": "FR", "it": "IT",
-            "es": "ES", "nl": "NL", "ro": "RO", "bg": "BG", "el": "EL",
-            "tr": "TR", "sv": "SV", "sl": "SL", "th": "TH", "fa": "FA",
-            "ar": "AR", "is-rIS": "IS", "ja": "JA"
+            "uk": "UK", "ru": "RU"
     ]
 
     detectedLocales.each { code ->
@@ -143,7 +128,7 @@ android {
 
     // Налаштування імен APK (опціонально, можна залишити як є)
     applicationVariants.all { variant ->
-        def project = "LeanKeyboardF"
+        def project = "LumaKey"
         def flavorNames = variant.productFlavors*.name
         def localeFlavor = flavorNames.find { it != "playstore" && it != "origin" }
 
@@ -159,14 +144,6 @@ android {
             def label = localeLabels[originalCode] ?: (originalCode ?: localeFlavor).toUpperCase()
             localeTag = "_EN+${label}"
         }
-
-        // Same tag used in the APK filename below, exposed at runtime so
-        // the in-app update checker (origin flavor only - see
-        // UpdateChecker) can build the exact asset filename for the
-        // release matching THIS variant's language combo, e.g.
-        // "LeanKeyboardF_EN+UA_v1.2.3_r.apk". Single source of truth:
-        // if this naming scheme ever changes, both places update together.
-        variant.buildConfigField "String", "UPDATE_ASSET_LOCALE_TAG", "\"${localeTag}\""
 
         variant.outputs.each { output ->
             def buildType = variant.buildType.name.take(1)

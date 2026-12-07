@@ -16,9 +16,7 @@ import com.EdS.LeanKeyboardF.R;
 import java.util.List;
 
 public class AboutFragment extends GuidedStepSupportFragment {
-    private static final String ORIGINAL_URL = "https://github.com/yuliskov/LeanKeyboard";
-    private static final String THIS_URL = "https://github.com/AmakerGame/LeanKeyboardF/tree/master";
-    private static final String[] URL_MAPPING = {ORIGINAL_URL, THIS_URL};
+    private static final String PROJECT_URL = "https://github.com/Goblin-Mini/LeanKeyboardF";
 
     @NonNull
     @Override
@@ -37,7 +35,6 @@ public class AboutFragment extends GuidedStepSupportFragment {
 
     @Override
     public void onCreateActions(@NonNull List<GuidedAction> actions, Bundle savedInstanceState) {
-        appendInfoAction(getString(R.string.about_original), actions);
         appendInfoAction(getString(R.string.about_this_program), actions);
     }
 
@@ -52,7 +49,7 @@ public class AboutFragment extends GuidedStepSupportFragment {
     @Override
     public void onGuidedActionClicked(GuidedAction action) {
         int idx = (int) action.getId();
-        String link = URL_MAPPING.length > idx ? URL_MAPPING[idx] : THIS_URL;
+        String link = PROJECT_URL;
 
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
 

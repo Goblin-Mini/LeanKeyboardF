@@ -11,6 +11,7 @@ public final class LeanKeyPreferences {
     private static final String FORCE_SHOW_KEYBOARD = "forceShowKeyboard";
     private static final String ENLARGE_KEYBOARD = "enlargeKeyboard";
     private static final String KEYBOARD_THEME = "keyboardTheme";
+    private static final String CUSTOM_ACCENT_COLOR = "customAccentColor";
     public static final String THEME_DEFAULT = "Default";
     public static final String THEME_DARK = "Dark";
     public static final String THEME_DARK2 = "Dark2";
@@ -107,6 +108,18 @@ public final class LeanKeyPreferences {
 
     public String getCurrentTheme() {
         return mPrefs.getString(KEYBOARD_THEME, THEME_DARK3);
+    }
+
+    public void setCustomAccentColor(String color) {
+        if (color == null || color.trim().isEmpty()) {
+            mPrefs.edit().remove(CUSTOM_ACCENT_COLOR).apply();
+        } else {
+            mPrefs.edit().putString(CUSTOM_ACCENT_COLOR, color.trim()).apply();
+        }
+    }
+
+    public String getCustomAccentColor() {
+        return mPrefs.getString(CUSTOM_ACCENT_COLOR, null);
     }
 
     public void setSuggestionsEnabled(boolean enabled) {
