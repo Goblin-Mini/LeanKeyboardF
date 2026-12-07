@@ -49,15 +49,10 @@
         <Key android:codes="98"  android:popupKeyboard="@xml/shift_b" android:keyLabel="b" />
         <Key android:codes="110" android:popupKeyboard="@xml/accent_n" android:keyLabel="n" />
         <Key android:codes="109" android:popupKeyboard="@xml/shift_m" android:keyLabel="m" />
-        <Key android:codes="44"  android:keyLabel="," />
-        <Key android:codes="46"  android:keyLabel="." />
-        <Key android:codes="45"  android:keyLabel="-" />
-        <Key android:codes="-10" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_clipboard" android:keyIcon="@drawable/ic_ime_clipboard" />
-    </Row>
-    <Row>
         <Key android:codes="58" android:popupKeyboard="@xml/accent_slash" android:keyLabel=":" />
         <Key android:codes="-101" android:popupKeyboard="@xml/accent_https" android:keyLabel="https://" />
         <Key android:codes="-102" android:popupKeyboard="@xml/accent_domain" android:keyLabel=".com" />
+        <Key android:codes="-10" android:keyEdgeFlags="right" android:keyLabel="@string/keyboardview_keycode_clipboard" android:keyIcon="@drawable/ic_ime_clipboard" />
     </Row>
     <Row android:rowEdgeFlags="bottom">
         <Key android:codes="-2" android:keyEdgeFlags="left" android:keyLabel="@string/keyboardview_keycode_mode_change" android:keyIcon="@drawable/ic_ime_symbols" />
