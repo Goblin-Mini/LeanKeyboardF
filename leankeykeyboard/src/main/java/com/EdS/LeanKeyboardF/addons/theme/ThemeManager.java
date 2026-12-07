@@ -2,6 +2,7 @@ package com.EdS.LeanKeyboardF.addons.theme;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.annotation.TargetApi;
 import android.graphics.PorterDuff;
@@ -196,7 +197,7 @@ public class ThemeManager {
 
         int[] actionButtonIds = {
                 R.id.action_clear, R.id.action_select_all, R.id.action_copy,
-                R.id.action_cut, R.id.action_paste, R.id.action_move
+                R.id.action_cut, R.id.action_paste, R.id.action_buffer, R.id.action_move
         };
 
         for (int id : actionButtonIds) {
@@ -212,7 +213,16 @@ public class ThemeManager {
                     // same job on every version.
                     actionButton.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
                 } else {
-                    ImageViewCompat.setImageTintList(actionButton, android.content.res.ColorStateList.valueOf(tint));
+                    int activeTint = ContextCompat.getColor(mContext, enterFontColor);
+                    ColorStateList tintStates = new ColorStateList(
+                            new int[][] {
+                                    new int[] { android.R.attr.state_selected },
+                                    new int[] { android.R.attr.state_focused },
+                                    new int[] {}
+                            },
+                            new int[] { activeTint, activeTint, tint }
+                    );
+                    ImageViewCompat.setImageTintList(actionButton, tintStates);
                 }
             }
         }
