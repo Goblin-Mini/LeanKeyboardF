@@ -925,6 +925,11 @@ public class LeanbackKeyboardContainer {
         switch (startFocus.type) {
             case KeyFocus.TYPE_MAIN:
                 Key key = getKey(startFocus.type, startFocus.index);
+                // Horizontal navigation must step by half the focused key's WIDTH.
+                // Using half its height makes D-pad RIGHT land back on wide keys such as
+                // URL shortcuts, so the focus appears stuck and OK keeps activating the
+                // same key. Vertical navigation still uses half the key height.
+                float horizontalStep = (float) startFocus.rect.width() / 2.0F;
                 float centerDelta = (float) startFocus.rect.height() / 2.0F;
                 float centerX = (float) startFocus.rect.centerX();
                 float centerY = (float) startFocus.rect.centerY();
@@ -934,14 +939,14 @@ public class LeanbackKeyboardContainer {
 
                 if ((direction & DIRECTION_LEFT) != 0) {
                     if ((key.edgeFlags & Keyboard.EDGE_LEFT) == 0) {
-                        centerX = (float) startFocus.rect.left - centerDelta;
+                        centerX = (float) startFocus.rect.left - horizontalStep;
                     }
                 } else if ((direction & DIRECTION_RIGHT) != 0) {
                     if ((key.edgeFlags & Keyboard.EDGE_RIGHT) != 0) {
                         offsetRect(mRect, mClipboardContainer);
                         centerX = (float) mRect.centerX();
                     } else {
-                        centerX = (float) startFocus.rect.right + centerDelta;
+                        centerX = (float) startFocus.rect.right + horizontalStep;
                     }
                 }
 
