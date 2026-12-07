@@ -106,4 +106,6 @@
     <string name="accent_color_desc">Выберите цвет из палитры или задайте HEX-код. Не применяется к темам «Мятная тёмная» и «Dynamic Color».</string>
     <string name="accent_color_limit_title">Важно: ограничение акцента</string>
     <string name="accent_color_limit_desc">Цветовой акцент не применяется к темам «Мятная тёмная» и «Dynamic Color». В этих темах используется собственная цветовая схема.</string>
+    <string name="hide_activate_keyboard">Скрыть пункт «Активировать клавиатуру»</string>
+    <string name="hide_activate_keyboard_desc">Убирает пункт «Активировать клавиатуру» из главного меню</string>
 </resources>
