@@ -9,5 +9,6 @@
         <Key android:codes="46" android:keyWidth="40dip" android:keyLabel=".info" />
         <Key android:codes="46" android:keyWidth="40dip" android:keyLabel=".tv" />
         <Key android:codes="46" android:keyWidth="40dip" android:keyLabel=".me" />
+        <Key android:codes="46" android:keyWidth="40dip" android:keyLabel=".com" />
     </Row>
 </Keyboard>
