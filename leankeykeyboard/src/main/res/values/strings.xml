@@ -59,8 +59,8 @@
     <string name="kbd_activation_error">Can\'t open system kbd settings.\nRedirecting to site with manual instructions…</string>
     <string name="about_issue">Submit an issue</string>
     <string name="about_releases">Get a new version</string>
-    <string name="accent_color">Цветовой акцент</string>
-    <string name="accent_color_desc">Выберите цвет из палитры или задайте HEX-код</string>
+    <string name="accent_color">Accent color</string>
+    <string name="accent_color_desc">Choose a palette color or enter a HEX code. Not applied to Mint Dark or Dynamic Color themes.</string>
     <string name="accent_custom_hex">Ввести HEX-код</string>
     <string name="accent_reset">Сбросить цветовой акцент</string>
     <string name="accent_hex_title">HEX цвет</string>
