@@ -75,6 +75,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: LeanKeyboardF-EN-RU-test-${{ github.run_number }}-${{ github.sha }}
-          path: "**/build/outputs/apk/**/LeanKeyboardF*_v*_d.apk"
+          path: "leankeykeyboard/build/outputs/apk/**/LumaKey*_v*_d.apk"
           retention-days: 14
           if-no-files-found: error
