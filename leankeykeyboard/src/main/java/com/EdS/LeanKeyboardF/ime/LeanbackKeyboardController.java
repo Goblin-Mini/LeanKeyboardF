@@ -672,8 +672,14 @@ public class LeanbackKeyboardController implements LeanbackKeyboardContainer.Voi
                 final int index = i;
                 View clipboardButton = mContainer.getClipboardButton(index);
                 if (clipboardButton != null) {
-                    clipboardButton.setOnClickListener(v ->
-                            mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, index, null));
+                    clipboardButton.setOnClickListener(v -> {
+                        if (index == 4) {
+                            // The last fixed action is Clipboard history.
+                            mContainer.onClipboardClick(mInputListener);
+                        } else {
+                            mInputListener.onEntry(InputListener.ENTRY_TYPE_CLIPBOARD, index, null);
+                        }
+                    });
                 }
             }
 
