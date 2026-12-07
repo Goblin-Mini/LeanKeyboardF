@@ -44,7 +44,9 @@ public class KbAccentFragment extends BaseSettingsFragment {
             String label = "●  " + color[0];
             SpannableString coloredLabel = new SpannableString(label);
             coloredLabel.setSpan(new ForegroundColorSpan(Color.parseColor(value)), 0, 1, 0);
-            addRadioAction(coloredLabel,
+            String description = color == PALETTE[0]
+                    ? getString(R.string.accent_color_limit_desc) : null;
+            addRadioAction(coloredLabel, description,
                     () -> value.equalsIgnoreCase(prefs.getCustomAccentColor()),
                     checked -> {
                         if (checked) {
