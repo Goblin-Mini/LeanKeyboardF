@@ -50,10 +50,10 @@ jobs:
           }
           EOF
 
-      # EN-only flavor -> LeanKeyboardF_EN_v<version>_d.apk
-      - name: Run unit tests, lint, and build debug APK (EN)
+      # Build both English-only and English+Russian variants.
+      - name: Run unit tests, lint, and build debug APKs (EN + RU)
         run: >
-          ./gradlew testOriginEnDebugUnitTest lintOriginEnDebug assembleOriginEnDebug
+          ./gradlew testOriginEnDebugUnitTest lintOriginEnDebug assembleOriginEnDebug testOriginEnRuDebugUnitTest lintOriginEnRuDebug assembleOriginEnRuDebug
           --stacktrace
           --parallel
           --build-cache
@@ -74,7 +74,7 @@ jobs:
       - name: Upload test APK
         uses: actions/upload-artifact@v7
         with:
-          name: LeanKeyboardF-EN-test-${{ github.run_number }}-${{ github.sha }}
+          name: LeanKeyboardF-EN-RU-test-${{ github.run_number }}-${{ github.sha }}
           path: "**/build/outputs/apk/**/LeanKeyboardF_EN_v*_d.apk"
           retention-days: 14
           if-no-files-found: error
