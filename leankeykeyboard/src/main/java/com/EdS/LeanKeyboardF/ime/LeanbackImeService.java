@@ -524,32 +524,20 @@ public class LeanbackImeService extends KeyMapperImeService {
                     // 1=Select All, 2=Copy, 3=Cut, 4=Paste - matches the
                     // button order in input_leanback.xml's
                     // action_buttons column.
+                    // Button indices follow the action column:
+                    // 0=Select All, 1=Copy, 2=Cut, 3=Paste.
                     switch (keyCode) {
-                        case 0: // Clear - wipes the whole field, not just around the cursor
-                            // Integer.MAX_VALUE crashes some apps' InputConnection
-                            // implementations (internal length math overflows) -
-                            // especially reliably when there's an active selection
-                            // already (e.g. right after Select All). Replace any
-                            // selection first, then delete the rest with a large
-                            // but bounded number instead of MAX_VALUE.
-                            CharSequence selectedText = connection.getSelectedText(0);
-                            if (selectedText != null && selectedText.length() > 0) {
-                                connection.commitText("", 1);
-                            }
-                            connection.deleteSurroundingText(9999, 9999);
-                            mEnterSpaceBeforeCommitting = false;
-                            break;
-                        case 1: // Select All
+                        case 0: // Select All
                             connection.performContextMenuAction(android.R.id.selectAll);
                             break;
-                        case 2: // Copy
+                        case 1: // Copy
                             copyOrCutSelection(connection, false);
                             break;
-                        case 3: // Cut
+                        case 2: // Cut
                             copyOrCutSelection(connection, true);
                             mEnterSpaceBeforeCommitting = false;
                             break;
-                        case 4: // Paste
+                        case 3: // Paste
                             pasteFromClipboard(connection);
                             mEnterSpaceBeforeCommitting = false;
                             break;
