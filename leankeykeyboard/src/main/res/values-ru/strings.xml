@@ -102,4 +102,6 @@
     <string name="reset_floating_position">Сбросить положение клавиатуры</string>
     <string name="floating_position_reset">Положение клавиатуры сброшено</string>
     <string name="floating_keyboard_applies_hint">Применится при следующем открытии клавиатуры</string>
+    <string name="accent_color">Цветовой акцент</string>
+    <string name="accent_color_desc">Выберите цвет из палитры или задайте HEX-код. Не применяется к темам «Мятная тёмная» и «Dynamic Color».</string>
 </resources>
